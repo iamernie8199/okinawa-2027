@@ -1,0 +1,1818 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 沖繩 5 天 4 夜親子自駕全攻略</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap');
+    body {
+      font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #F4F7F9;
+      color: #1E293B;
+    }
+    .custom-marker {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 9999px;
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 13px;
+      border: 2.5px solid #FFFFFF;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.35);
+    }
+    .leaflet-popup-content-wrapper {
+      border-radius: 12px;
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+    }
+    .tab-btn.active {
+      background-color: #0D5C63;
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(13, 92, 99, 0.25);
+    }
+    .day-pill.active {
+      background-color: #0D5C63;
+      color: #FFFFFF;
+      border-color: #0D5C63;
+    }
+    .filter-pill.active {
+      background-color: #0D5C63;
+      color: #FFFFFF;
+      border-color: #0D5C63;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-14">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[9999] hidden items-center gap-2 rounded-full bg-slate-900 px-4 py-2.5 text-sm font-medium text-white shadow-xl transition-opacity">
+    <span id="toast-msg">已複製到剪貼簿</span>
+  </div>
+
+  <!-- Top Header -->
+  <header class="bg-gradient-to-r from-[#0B4F56] via-[#0D5C63] to-[#14747E] text-white shadow-md">
+    <div class="mx-auto max-w-6xl px-4 py-5 sm:px-6">
+      <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 text-xs font-medium text-teal-100">
+            <span class="inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-0.5">2027/01/12（二）– 01/16（六）</span>
+            <span class="inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-0.5">3 大 1 嬰（鳳梨 6.5m）</span>
+            <span class="inline-flex items-center gap-1 rounded-full bg-amber-400/25 px-2.5 py-0.5 text-amber-100">Alphard 40 系 車高 193.5cm</span>
+          </div>
+          <h1 class="mt-2 text-xl font-bold tracking-tight sm:text-2xl">2027 沖繩 5 天 4 夜親子自駕全攻略</h1>
+          <p class="mt-1 text-xs text-teal-100 sm:text-sm">星宇 JX870 / JX871・COLDIO 豐崎租車（Alphard 40 系）・瀨底希爾頓 2 晚（AMEX THC）</p>
+        </div>
+
+        <!-- Live KPI Summary -->
+        <div class="grid grid-cols-3 gap-2 sm:gap-3">
+          <div class="rounded-xl bg-white/10 px-3 py-2 text-center backdrop-blur-sm">
+            <div class="text-[11px] text-teal-100">行程打卡</div>
+            <div id="kpi-stops" class="mt-0.5 text-base font-bold sm:text-lg">0 / 20</div>
+          </div>
+          <div class="rounded-xl bg-white/10 px-3 py-2 text-center backdrop-blur-sm">
+            <div class="text-[11px] text-teal-100">餐廳訂位</div>
+            <div id="kpi-dining" class="mt-0.5 text-base font-bold sm:text-lg">0 / 6</div>
+          </div>
+          <div class="rounded-xl bg-white/10 px-3 py-2 text-center backdrop-blur-sm">
+            <div class="text-[11px] text-teal-100">行前清單</div>
+            <div id="kpi-checklist" class="mt-0.5 text-base font-bold sm:text-lg">0%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Navigation Bar -->
+      <nav class="mt-4 flex gap-1.5 overflow-x-auto no-scrollbar pb-1" aria-label="主要功能選單">
+        <button type="button" data-tab="itinerary" class="tab-btn active flex shrink-0 items-center gap-1.5 rounded-xl bg-white/10 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-white/20 sm:text-sm">
+          <i data-lucide="map-pin" class="h-4 w-4"></i>
+          <span>每日行程＆地圖</span>
+        </button>
+        <button type="button" data-tab="dining" class="tab-btn flex shrink-0 items-center gap-1.5 rounded-xl bg-white/10 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-white/20 sm:text-sm">
+          <i data-lucide="utensils" class="h-4 w-4"></i>
+          <span>餐廳預約總表</span>
+        </button>
+        <button type="button" data-tab="bookings" class="tab-btn flex shrink-0 items-center gap-1.5 rounded-xl bg-white/10 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-white/20 sm:text-sm">
+          <i data-lucide="ticket" class="h-4 w-4"></i>
+          <span>機票・租車・住宿</span>
+        </button>
+        <button type="button" data-tab="checklist" class="tab-btn flex shrink-0 items-center gap-1.5 rounded-xl bg-white/10 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-white/20 sm:text-sm">
+          <i data-lucide="check-square" class="h-4 w-4"></i>
+          <span>行前與親子清單</span>
+        </button>
+        <button type="button" data-tab="budget" class="tab-btn flex shrink-0 items-center gap-1.5 rounded-xl bg-white/10 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-white/20 sm:text-sm">
+          <i data-lucide="wallet" class="h-4 w-4"></i>
+          <span>預算與匯率試算</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-4 pt-5 sm:px-6">
+
+    <!-- ==================== TAB 1: ITINERARY & MAP ==================== -->
+    <section id="panel-itinerary" class="space-y-4">
+      <!-- Day Selector + Quick Feature Toggles -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm">
+        <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+          <div id="day-pills" class="flex flex-wrap gap-1.5"></div>
+          <label class="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-teal-200 bg-teal-50/70 px-3 py-1.5 text-xs font-medium text-teal-900">
+            <input id="toggle-tomari" type="checkbox" class="h-4 w-4 rounded border-teal-400 text-[#0D5C63] focus:ring-[#0D5C63]" />
+            <span>Day 5 早上加入「第一牧志公設市場」（替換泊港）</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Day Banner & Interactive Switchers -->
+      <div id="day-header-card" class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"></div>
+
+      <!-- Map + Stop List Grid -->
+      <div class="grid grid-cols-1 gap-4 lg:grid-cols-12">
+        <!-- Interactive Leaflet Map -->
+        <div class="lg:col-span-5">
+          <div class="sticky top-4 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <div class="flex items-center justify-between border-b border-slate-100 px-4 py-2.5">
+              <div class="flex items-center gap-1.5 text-sm font-semibold text-slate-800">
+                <i data-lucide="navigation" class="h-4 w-4 text-[#0D5C63]"></i>
+                <span id="map-title">當日自駕路線地圖</span>
+              </div>
+              <button type="button" id="btn-fit-map" class="rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-600 transition hover:bg-slate-50">
+                重設視野
+              </button>
+            </div>
+            <div id="trip-map" class="w-full" style="height: 360px;"></div>
+            <div class="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 bg-slate-50 px-3.5 py-2 text-[11px] text-slate-500">
+              <span>點選地圖標記或右側卡片即可連動聚焦</span>
+              <span id="map-stop-count" class="font-semibold text-slate-700"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stop Cards -->
+        <div id="stops-container" class="space-y-3 lg:col-span-7"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: DINING & RESERVATIONS ==================== -->
+    <section id="panel-dining" class="hidden space-y-4">
+      <!-- Crucial Alarm Banner -->
+      <div class="flex flex-col gap-3 rounded-2xl border border-amber-300 bg-amber-50 p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex items-start gap-3">
+          <div class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-500 text-white">
+            <i data-lucide="bell-ring" class="h-5 w-5"></i>
+          </div>
+          <div>
+            <h2 class="text-sm font-bold text-amber-950">現場候位提醒：幸福鬆餅 瀨長島店（無開放預約）</h2>
+            <p class="mt-0.5 text-xs text-amber-900">
+              官網公告<strong>沖繩店不接受線上或電話預約</strong>，僅能現場排隊候位；Day 4（1/15 週五）Outlet 已移至 Day 1，建議 <strong>15:00–15:30</strong> 到場先抽號碼牌／登記，邊看海景與飛機起降等 18:00 夕陽。
+            </p>
+          </div>
+        </div>
+        <a href="https://magia.tokyo/qa" target="_blank" rel="noopener noreferrer" class="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-amber-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-amber-700">
+          <i data-lucide="external-link" class="h-3.5 w-3.5"></i>查看官網 Q&amp;A
+        </a>
+      </div>
+
+      <!-- Dining Filter Bar -->
+      <div class="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+        <div id="dining-filters" class="flex flex-wrap gap-1.5">
+          <button type="button" data-filter="all" class="filter-pill active rounded-full border border-slate-200 px-3 py-1 text-xs font-medium text-slate-700">全部餐廳</button>
+          <button type="button" data-filter="need" class="filter-pill rounded-full border border-slate-200 px-3 py-1 text-xs font-medium text-slate-700">需提前預約</button>
+          <button type="button" data-filter="pending" class="filter-pill rounded-full border border-slate-200 px-3 py-1 text-xs font-medium text-slate-700">尚未完成訂位</button>
+          <button type="button" data-filter="walkin" class="filter-pill rounded-full border border-slate-200 px-3 py-1 text-xs font-medium text-slate-700">現場免預約</button>
+        </div>
+        <div class="text-xs text-slate-500">點選右側狀態標籤可切換「未預約／已預約」，備註會自動儲存</div>
+      </div>
+
+      <!-- Dining Cards List -->
+      <div id="dining-list" class="space-y-3"></div>
+    </section>
+
+    <!-- ==================== TAB 3: BOOKINGS & VOUCHERS ==================== -->
+    <section id="panel-bookings" class="hidden space-y-4">
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <!-- Flights Card -->
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-100 text-sky-700">
+                <i data-lucide="plane" class="h-5 w-5"></i>
+              </div>
+              <div>
+                <h2 class="text-base font-bold text-slate-900">星宇航空 STARLUX（已開票）</h2>
+                <p class="text-xs text-slate-500">機型 A350-900・4 × 23 kg 托運＋Nuna ixxa swiv 奶茶色推車</p>
+              </div>
+            </div>
+            <span class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-800">已確認</span>
+          </div>
+
+          <div class="mt-4 space-y-2.5 rounded-xl bg-slate-50 p-3.5 text-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-slate-700">去程 JX870（1/12 週二）</span>
+              <span class="font-bold text-slate-900">11:40 TPE T1 → 14:15 OKA</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-slate-700">回程 JX871（1/16 週六）</span>
+              <span class="font-bold text-slate-900">15:25 OKA → 16:10 TPE T1</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-2.5">
+              <div>
+                <span class="text-slate-500">訂位代號 PNR：</span>
+                <code class="rounded bg-white px-1.5 py-0.5 font-mono font-bold text-[#0D5C63]">（已訂位）</code>
+              </div>
+              <button type="button" data-copy="（已訂位）" class="copy-btn inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] font-medium text-slate-700 hover:bg-slate-100">
+                <i data-lucide="copy" class="h-3 w-3"></i>複製 PNR
+              </button>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-slate-500">COSMILE 會員：</span>
+                <code class="rounded bg-white px-1.5 py-0.5 font-mono font-semibold text-slate-800">（會員已綁定）</code>
+              </div>
+              <button type="button" data-copy="（會員已綁定）" class="copy-btn inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] font-medium text-slate-700 hover:bg-slate-100">
+                <i data-lucide="copy" class="h-3 w-3"></i>複製卡號
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-3 space-y-1 text-xs text-slate-600">
+            <p><strong>旅客名單：</strong>爸爸、媽媽、奶奶、鳳梨（鳳梨）</p>
+            <p><strong>台灣機場接送（已預約）：</strong>去程 1/12 07:45（美運白金／和泰租車）；回程 1/16 JX871 16:10。</p>
+            <p><strong>48H 報到提醒：</strong>去程 1/10 11:40、回程 1/14 15:25 開放線上報到。</p>
+          </div>
+        </div>
+
+        <!-- Rental Car Card -->
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-100 text-teal-800">
+                <i data-lucide="car" class="h-5 w-5"></i>
+              </div>
+              <div>
+                <h2 class="text-base font-bold text-slate-900">COLDIO Rent-a-Car 那霸空港店</h2>
+                <p class="text-xs text-slate-500">Tabirai JP 預訂・現地決済 ¥38,800（含稅）</p>
+              </div>
+            </div>
+            <span class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-800">已確認</span>
+          </div>
+
+          <div class="mt-4 space-y-2 rounded-xl bg-slate-50 p-3.5 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-slate-500">預約編號：</span>
+                <code class="rounded bg-white px-1.5 py-0.5 font-mono font-bold text-[#0D5C63]">（已訂位）</code>
+                <span class="ml-2 text-slate-500">密碼：</span>
+                <code class="rounded bg-white px-1.5 py-0.5 font-mono font-semibold text-slate-800"></code>
+              </div>
+              <button type="button" data-copy="（已訂位）" class="copy-btn rounded-lg border border-slate-200 bg-white px-2 py-0.5 text-[11px] hover:bg-slate-100">複製編號</button>
+            </div>
+            <div class="flex items-center justify-between border-t border-slate-200 pt-2">
+              <span class="text-slate-500">指定車款</span>
+              <span class="font-bold text-slate-900">Toyota Alphard 40 系 Z grade（禁煙車）</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-slate-500">車身尺寸</span>
+              <span class="font-semibold text-slate-800">4,945 × 1,850 × 1,935 mm</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-slate-500">用車期間</span>
+              <span class="font-semibold text-slate-800">1/12（二）15:00 – 1/16（六）13:00</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-slate-500">保障與配備</span>
+              <span class="font-semibold text-slate-800">含 CDW＋NOC ¥2,750＋嬰兒椅 ¥1,100（未含 ETC 卡）</span>
+            </div>
+            <div class="flex items-center justify-between border-t border-slate-200 pt-2">
+              <span class="text-slate-500">免費取消期限</span>
+              <span class="font-semibold text-teal-800">2027/01/05 前（7 日前）</span>
+            </div>
+          </div>
+
+          <div class="mt-3 space-y-2">
+            <div class="rounded-xl border border-amber-200 bg-amber-50 p-2.5 text-xs text-amber-900 space-y-1">
+              <p><strong>計程車搭法（免用 App）：</strong>國際線 1F 出門走「<strong>近距離タクシー乗り場</strong>」排隊上車；建議直接<strong>拆 2 台</strong>（免費實報實銷，單台約 ¥1,700–¥2,000／15 分鐘）。</p>
+              <p><strong>給司機看：</strong><code class="rounded bg-amber-100/80 px-1 py-0.5 font-mono text-[11px]">沖縄県豊見城市豊崎1-411 TOMITON 1F（郵便局の隣）</code></p>
+              <p><strong>下車索取收據：</strong>先墊付並說 <code class="rounded bg-amber-100/80 px-1 py-0.5 font-mono text-[11px]">領収書をお願いします</code>，櫃檯退現金。回程（JX871）免費送機（末班 17:00）；取車記得繞車錄影拍清楚前保桿與下緣。</p>
+            </div>
+            <div class="rounded-xl border border-emerald-200 bg-emerald-50 p-2.5 text-xs text-emerald-900">
+              <strong>已完成：</strong>舊單 Klook Times（（已取消），¥56,300）已於 2026/12/25 取消，現省 <strong>¥17,500</strong>。
+            </div>
+          </div>
+          <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2">
+            <a href="https://www.tabirai.net/s/car/search/UserLogin.aspx?YNO=（已訂位）" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg bg-[#0D5C63] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[#09474D]">
+              <i data-lucide="external-link" class="h-3.5 w-3.5"></i>Tabirai 訂單查詢
+            </a>
+            <button type="button" data-copy="沖縄県豊見城市豊崎1-411 ライフスタイルセンターTOMITON 1F" class="copy-btn inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50">
+              <i data-lucide="copy" class="h-3.5 w-3.5"></i>複製豐崎門市地址
+            </button>
+          </div>
+        </div>
+
+        <!-- Hilton Sesoko Card -->
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-100 text-indigo-700">
+                <i data-lucide="building-2" class="h-5 w-5"></i>
+              </div>
+              <div>
+                <h2 class="text-base font-bold text-slate-900">沖繩瀨底希爾頓渡假村（2 晚 2 房）</h2>
+                <p class="text-xs text-slate-500">2027/01/13（三）– 01/15（五）・AMEX Platinum THC</p>
+              </div>
+            </div>
+            <span class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-800">已付款</span>
+          </div>
+
+          <div class="mt-4 space-y-2 rounded-xl bg-slate-50 p-3.5 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-slate-500">AMEX PNR：</span>
+                <code class="rounded bg-white px-1.5 py-0.5 font-mono font-bold text-[#0D5C63]">（已訂位）</code>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-slate-900">總計 ¥91,484（不可退）</span>
+                <button type="button" data-copy="（已訂位）" class="copy-btn rounded-lg border border-slate-200 bg-white px-2 py-0.5 text-[11px] hover:bg-slate-100">複製</button>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-2">
+              <span><strong>Room 1（爸爸）：</strong>確認碼 <code class="font-mono font-semibold">（Room 1）</code>｜金卡 <code class="font-mono">（金卡已掛載）</code></span>
+              <button type="button" data-copy="（Room 1）" class="copy-btn rounded-lg border border-slate-200 bg-white px-2 py-0.5 text-[11px] hover:bg-slate-100">複製</button>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span><strong>Room 2（媽媽）：</strong>確認碼 <code class="font-mono font-semibold">（Room 2）</code>｜會員 <code class="font-mono">（待補掛）</code>（金卡審核中）</span>
+              <button type="button" data-copy="（Room 2）" class="copy-btn rounded-lg border border-slate-200 bg-white px-2 py-0.5 text-[11px] hover:bg-slate-100">複製</button>
+            </div>
+          </div>
+
+          <div class="mt-3 space-y-1.5 text-xs text-slate-600">
+            <p class="rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-emerald-900"><strong>✅ 早餐禮遇（12/25 美運確認）：</strong>Room 1 金卡（<code class="font-mono">（金卡已掛載）</code>）已登錄；飯店特別加碼<strong>同房所有入住旅客皆享免費早餐</strong>，且<strong>可與 AMEX THC 禮遇合併使用</strong>。</p>
+            <p><strong>餐飲抵用金：</strong>每房 US$100（兩房共 <strong>US$200</strong>，不含酒水／SPA 產品／稅費），Day 2 晚餐務必請餐廳將帳單<strong>拆掛兩間房</strong>。</p>
+            <p><strong>✅ 嬰兒用品（飯店已確認）：</strong>奶瓶消毒器、床圍護欄、嬰兒備品。</p>
+            <p class="text-amber-800"><strong>待辦動作：</strong>太太希爾頓金卡核准後，致電美運 <code class="rounded bg-amber-100 px-1.5 py-0.5 font-mono font-semibold">0800-511-811</code> / <code class="rounded bg-amber-100 px-1.5 py-0.5 font-mono font-semibold">0800-055-500</code> 補掛 Room 2 金卡（<code class="font-mono">（待補掛）</code>）。</p>
+          </div>
+        </div>
+
+        <!-- STRATA Naha Confirmed Card -->
+        <div class="rounded-2xl border border-emerald-200 bg-white p-5 shadow-sm">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
+                <i data-lucide="hotel" class="h-5 w-5"></i>
+              </div>
+              <div>
+                <h2 class="text-base font-bold text-slate-900">STRATA Naha（第 1 晚・1/12 – 1/13）</h2>
+                <p class="text-xs text-slate-600">官網會員價・2 間房合計 <strong class="text-emerald-700">¥22,320</strong>（含稅・刷卡）</p>
+              </div>
+            </div>
+            <span class="shrink-0 rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-800">已確認</span>
+          </div>
+          <ul class="mt-4 space-y-2 text-xs text-slate-700">
+            <li class="flex items-start gap-2">
+              <i data-lucide="hash" class="mt-0.5 h-4 w-4 shrink-0 text-emerald-600"></i>
+              <span><strong>Room 1（2大1嬰）：</strong><code class="rounded bg-slate-100 px-1 font-mono font-semibold">（Room 1 已訂）</code>・雙床房 23㎡（含浴缸禁菸）・<strong>¥13,680</strong>（UDS 9 折後）</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i data-lucide="hash" class="mt-0.5 h-4 w-4 shrink-0 text-emerald-600"></i>
+              <span><strong>Room 2（1大）：</strong><code class="rounded bg-slate-100 px-1 font-mono font-semibold">（Room 2 已訂）</code>・緊湊房 16.2㎡（淋浴禁菸）・<strong>¥8,640</strong>（UDS 9 折後）</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i data-lucide="car" class="mt-0.5 h-4 w-4 shrink-0 text-teal-700"></i>
+              <span><strong>地址／停車：</strong>沖縄県那覇市牧志1-19-8（<code class="font-mono">098-860-7400</code>）；立體車位 48 格、限高 <strong>2.1m</strong>（Alphard 1.935m 可停），¥1,500／晚先到先停。</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i data-lucide="calendar-check" class="mt-0.5 h-4 w-4 shrink-0 text-sky-700"></i>
+              <span><strong>免費取消：</strong>入住前 4 日（<strong>2027/01/08 前</strong>）免費；前 3 日 30%、前 1 日 50%、當日 100%。</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i data-lucide="baby" class="mt-0.5 h-4 w-4 shrink-0 text-amber-600"></i>
+              <span><strong>嬰兒用品申請：</strong>已於 2026/12/28 送出官網表單，申請 Room 1 <strong>遊戲床（プレイヤード）</strong>、尿布垃圾桶、加濕清淨機及鄰近房，待 Email 回覆。</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Richmond Hotel Naha Kumoji Confirmed Card -->
+        <div class="rounded-2xl border border-emerald-200 bg-white p-5 shadow-sm">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
+                <i data-lucide="hotel" class="h-5 w-5"></i>
+              </div>
+              <div>
+                <h2 class="text-base font-bold text-slate-900">Richmond Hotel Naha Kumoji（第 4 晚・1/15 – 1/16）</h2>
+                <p class="text-xs text-slate-600">早鳥 14 天・2 間房合計 <strong class="text-emerald-700">¥28,881</strong>（含稅・現場付款）</p>
+              </div>
+            </div>
+            <span class="shrink-0 rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-800">已確認</span>
+          </div>
+          <ul class="mt-4 space-y-2 text-xs text-slate-700">
+            <li class="flex items-start gap-2">
+              <i data-lucide="hash" class="mt-0.5 h-4 w-4 shrink-0 text-emerald-600"></i>
+              <span><strong>預約號碼：</strong><code class="rounded bg-slate-100 px-1 font-mono font-semibold">（已訂位）</code>（入住 18:00｜1/15 18:00 前免費取消）</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i data-lucide="bed-double" class="mt-0.5 h-4 w-4 shrink-0 text-emerald-600"></i>
+              <span><strong>房型明細：</strong>豪華雙人間（2大1嬰）<strong>¥16,816</strong> ＋ 單人間（1大）<strong>¥12,065</strong></span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i data-lucide="car" class="mt-0.5 h-4 w-4 shrink-0 text-teal-700"></i>
+              <span><strong>地址／停車：</strong>沖縄県那覇市久茂地2-23-12（<code class="font-mono">098-869-0077</code>）；64 格車位（<strong>20 格高頂 2.0m</strong>，¥1,000／晚，後方單行道進入）。</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i data-lucide="baby" class="mt-0.5 h-4 w-4 shrink-0 text-amber-600"></i>
+              <span><strong>嬰兒用品申請：</strong>已於 2026/12/28 送出官網表單申請免費<strong>嬰兒床</strong>，並詢問尿布垃圾桶與消毒器，待 3 個工作天內 Email 回覆。</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: CHECKLIST ==================== -->
+    <section id="panel-checklist" class="hidden space-y-4">
+      <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">行前待辦與鳳梨親子清單</h2>
+            <p id="checklist-subtitle" class="text-xs text-slate-500">勾選進度會自動保存在本機瀏覽器</p>
+          </div>
+          <div class="w-full sm:w-56">
+            <div class="mb-1 flex justify-between text-xs font-semibold text-slate-700">
+              <span>完成進度</span>
+              <span id="checklist-pct-label">0%</span>
+            </div>
+            <div class="h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
+              <div id="checklist-bar" class="h-full rounded-full bg-[#0D5C63] transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Add Custom Checklist Item -->
+        <form id="add-checklist-form" class="mt-4 flex flex-col gap-2 sm:flex-row">
+          <select id="new-item-cat" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-700 focus:border-[#0D5C63] focus:outline-none">
+            <option value="admin">必辦預約與行政</option>
+            <option value="baby">鳳梨（6.5m）專屬裝備</option>
+            <option value="drive">證件與自駕備品</option>
+          </select>
+          <input id="new-item-text" type="text" placeholder="新增自訂項目（例如：嬰兒防蚊貼、護唇膏）..." class="flex-1 rounded-xl border border-slate-200 px-3.5 py-2 text-xs focus:border-[#0D5C63] focus:outline-none" />
+          <button type="submit" class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#0D5C63] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#09474D]">
+            <i data-lucide="plus" class="h-4 w-4"></i>新增項目
+          </button>
+        </form>
+      </div>
+
+      <div id="checklist-groups" class="grid grid-cols-1 gap-4 lg:grid-cols-3"></div>
+    </section>
+
+    <!-- ==================== TAB 5: BUDGET & FX CALCULATOR ==================== -->
+    <section id="panel-budget" class="hidden space-y-4">
+      <div class="grid grid-cols-1 gap-4 lg:grid-cols-12">
+        <!-- Left: Controls & Line Items -->
+        <div class="space-y-4 lg:col-span-7">
+          <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <h2 class="text-base font-bold text-slate-900">旅費預算試算（日幣 ⇄ 台幣）</h2>
+                <p class="text-xs text-slate-500">已預訂項目自動帶入，預估欄位皆可直接修改</p>
+              </div>
+              <div class="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5">
+                <label for="fx-rate" class="text-xs font-semibold text-slate-600">匯率 1 JPY =</label>
+                <input id="fx-rate" type="number" step="0.005" min="0.1" max="0.5" value="0.21" class="w-20 rounded-lg border border-slate-300 bg-white px-2 py-1 text-right text-xs font-bold text-[#0D5C63] focus:border-[#0D5C63] focus:outline-none" />
+                <span class="text-xs font-semibold text-slate-600">TWD</span>
+              </div>
+            </div>
+
+            <div id="budget-items" class="mt-4 space-y-2.5"></div>
+          </div>
+
+          <!-- Quick FX Converter -->
+          <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+            <h3 class="text-sm font-bold text-slate-800">現場即時匯率換算器</h3>
+            <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div>
+                <label for="conv-jpy" class="block text-xs font-medium text-slate-500">日幣金額（JPY）</label>
+                <input id="conv-jpy" type="number" value="10000" min="0" class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-bold text-slate-900 focus:border-[#0D5C63] focus:outline-none" />
+              </div>
+              <div>
+                <label for="conv-twd" class="block text-xs font-medium text-slate-500">折合台幣（TWD）</label>
+                <input id="conv-twd" type="number" value="2100" min="0" class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-bold text-[#0D5C63] focus:border-[#0D5C63] focus:outline-none" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Summary Totals & Chart -->
+        <div class="space-y-4 lg:col-span-5">
+          <div class="rounded-2xl bg-gradient-to-br from-[#0D5C63] to-[#137983] p-5 text-white shadow-sm">
+            <div class="text-xs font-medium text-teal-100">預估總支出（不含已開票機票）</div>
+            <div id="budget-total-jpy" class="mt-1 text-2xl font-bold tracking-tight">¥0</div>
+            <div id="budget-total-twd" class="mt-0.5 text-sm font-semibold text-amber-200">約 NT$ 0</div>
+            <div class="mt-4 grid grid-cols-2 gap-2 border-t border-white/15 pt-3 text-xs">
+              <div>
+                <div class="text-teal-100">已鎖定費用</div>
+                <div id="budget-locked-jpy" class="mt-0.5 font-bold">¥130,284</div>
+              </div>
+              <div>
+                <div class="text-teal-100">三大平均分攤</div>
+                <div id="budget-per-adult" class="mt-0.5 font-bold">約 NT$ 0 / 人</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+            <h3 class="mb-3 text-sm font-bold text-slate-800">支出佔比分布（JPY）</h3>
+            <div class="relative h-64">
+              <canvas id="budget-chart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // ==================== GROUNDED DATA ====================
+    const STORAGE_KEY = 'okinawa_trip_2027_public_v1';
+    const LEGACY_STORAGE_KEYS = ['okinawa_trip_2027_state_v12', 'okinawa_trip_2027_state_v11', 'okinawa_trip_2027_state_v10', 'okinawa_trip_2027_state_v9', 'okinawa_trip_2027_state_v8', 'okinawa_trip_2027_state_v7', 'okinawa_trip_2027_state_v6', 'okinawa_trip_2027_state_v5', 'okinawa_trip_2027_state_v4', 'okinawa_trip_2027_state_v3', 'okinawa_trip_2027_state_v2', 'okinawa_trip_2027_state_v1'];
+
+    const DAY2_DINNER_OPTIONS = {
+      semare: {
+        name: 'SeMare Italian Restaurant（瀨底希爾頓義式）',
+        shortName: 'SeMare 義式餐廳',
+        category: '度假村義式晚餐（折抵 US$200）',
+        rating: 4.3,
+        reviewCount: 81,
+        address: '5750 Sesoko, Motobu, Kunigami District, Okinawa 905-0227日本',
+        lat: 26.6495817,
+        lng: 127.8586859,
+        bookingUrl: 'https://www.tablecheck.com/ja/shops/hilton-okinawa-sesoko-italian/reserve',
+        bookingLabel: 'TableCheck 訂位',
+        needsBooking: true,
+        notes: '晚餐 18:00–22:30，提前於 TableCheck 訂位並請餐廳將帳單拆掛兩間房（折抵 AMEX THC 共 US$200 餐飲金，不含酒水稅費）；可單點披薩、義大利麵與排餐。'
+      },
+      sisuco: {
+        name: 'Sisuco Grill（瀨底希爾頓牛排海鮮）',
+        shortName: 'Sisuco Grill 牛排海鮮',
+        category: '度假村牛排海鮮晚餐（折抵 US$200）',
+        rating: 4.3,
+        reviewCount: 80,
+        address: '5750 Sesoko, Motobu, Kunigami District, Okinawa 905-0227日本',
+        lat: 26.6495817,
+        lng: 127.8586859,
+        bookingUrl: 'https://www.tablecheck.com/ja/shops/hilton-okinawa-sesoko-grill/reserve',
+        bookingLabel: 'TableCheck 訂位',
+        needsBooking: true,
+        notes: '希爾頓館內牛排與海鮮燒烤餐廳（18:00–22:30，L.O. 21:30），可單點也可點雙人海陸套餐，一樣請餐廳拆掛兩間房折抵 AMEX THC 共 US$200 餐飲金。'
+      }
+    };
+
+    const DAY4_DINNER_OPTIONS = {
+      hans: {
+        name: "JUMBO STEAK HAN'S 久茂地本店 ANNEX（1F）",
+        shortName: "HAN'S 久茂地 1F（已定案）",
+        category: '沖繩人氣美式牛排（晚餐）',
+        rating: 4.6,
+        reviewCount: 254,
+        address: '日本〒900-0015 Okinawa, Naha, Kumoji, 3 Chome−26−1 與儀ビル 1F',
+        lat: 26.2151,
+        lng: 127.6808,
+        bookingUrl: 'https://www.hotpepper.jp/strJ003941754/',
+        bookingLabel: 'HotPepper 線上預約',
+        needsBooking: true,
+        notes: '11:00–23:00（L.O. 22:00）；全席禁煙、桌位＋備有兒童椅，支援信用卡與行動支付。1 樓店面但入口無斜坡推車需略抬；無專屬車位請停周邊平面投幣停車場（避開 155–185cm 機械塔），或先回那霸飯店停車再步行。'
+      },
+      kou: {
+        name: 'Shabu-shabu KOU Higashimachi（しゃぶしゃぶ 紺 東町本店）',
+        shortName: 'しゃぶしゃぶ 紺（阿古豬鍋）',
+        category: '全包廂阿古豬＆和牛鍋物（晚餐）',
+        rating: 4.6,
+        reviewCount: 560,
+        address: '日本〒900-0034 Okinawa, Naha, Higashimachi, 19−25 １Ｆ',
+        lat: 26.2118968,
+        lng: 127.6735382,
+        bookingUrl: 'https://reserve.heki.co.jp/top',
+        bookingLabel: '碧集團官網訂位',
+        needsBooking: true,
+        notes: '11:00–22:00，全包廂制安靜舒適、1 樓無障礙推車友善，非常適合帶 6.5 個月寶寶；鄰近合作付費停車場有折抵券。'
+      },
+      oshouse: {
+        name: "O's House（オーズハウス）",
+        shortName: "O's House（炭烤牛排）",
+        category: '久米高評價炭烤牛排（晚餐）',
+        rating: 4.7,
+        reviewCount: 506,
+        address: '2 Chome-8-2 Kume, Naha, Okinawa 900-0033日本',
+        lat: 26.2155,
+        lng: 127.6745,
+        bookingUrl: 'https://m.facebook.com/profile.php?id=117028731683647&__tn__=C-R',
+        bookingLabel: '電話預約 +81 98-863-3120',
+        needsBooking: true,
+        notes: '週一至六 17:30–22:00；在地高口碑炭烤牛排（含前菜、沙拉、麵包與甜點），座位少需電話預約，門口 2–3 格車位、對面有收費停車場。'
+      },
+      steak88: {
+        name: 'Steak House 88 Tsuji Main Branch（88 牛排辻本店）',
+        shortName: '88 牛排辻本店（備案）',
+        category: '沖繩老字號牛排（晚餐）',
+        rating: 4.1,
+        reviewCount: 3700,
+        address: '2 Chome-8-21 Tsuji, Naha, Okinawa 900-0037日本',
+        lat: 26.2170,
+        lng: 127.6692,
+        bookingUrl: 'https://s88.co.jp/shop/steak88/tsuji/',
+        bookingLabel: '官網 / 電話 +81 98-862-3553',
+        needsBooking: true,
+        notes: '11:00–02:00；後方有免費大停車場對 Alphard 超友善、有兒童餐椅，入口無無障礙坡道。前一天取消收 50%、當日或 No-show 收 100%。'
+      },
+      shippu: {
+        name: '肉の変態集団 疾風ホルモン（波上宮旁・百名店）',
+        shortName: '疾風ホルモン（石垣牛燒肉）',
+        category: '百名店石垣牛燒肉（升級備選）',
+        rating: 4.0,
+        reviewCount: 600,
+        address: '日本〒900-0036 Okinawa, Naha, Nishi, 2 Chome−25−27',
+        lat: 26.2189,
+        lng: 127.6693,
+        bookingUrl: 'https://maps.app.goo.gl/gzyLE7fYDu6G51eNA',
+        bookingLabel: 'Google 地圖參考',
+        needsBooking: true,
+        notes: '肥波影片 4/5 推薦（Tabelog 百名店石垣牛專門店，近波上宮）：總統盛合 ¥11,000（雙人份），主打部位多元不膩（厚切橫膈膜最推、牛舌根、菲力等）。若對 HAN\'S 牛排沒興趣且不介意 Day 3 本部牧場＋Day 4 連兩天燒肉（預算拉高）可改選這家。'
+      }
+    };
+
+    const TOMARI_STOP = {
+      id: 'stop-tomari',
+      name: '第一牧志公設市場（替換泊港漁市場）',
+      category: '國際通海鮮市場（免預約・肥波 4.5/5）',
+      timeSlot: '08:45 – 09:30',
+      duration: '45 min',
+      rating: 4.5,
+      reviewCount: 14000,
+      address: '2 Chome-10-1 Matsuo, Naha, Okinawa 900-0014日本',
+      lat: 26.2154,
+      lng: 127.6889,
+      notes: '就在久茂地／國際通旁！肥波實測先去泊港覺得活海鮮偏少、多盒裝且環境克難，轉回第一牧志公設市場（4.5/5）。推薦天使紅蝦刺身 ¥1,000（4 隻 CP 值最高）、伊勢龍蝦 ¥9,200（比帝王蟹 ¥18,300 划算）、生蠔拼盤 ¥1,400；提醒 2F 代客料理翻桌偏趕，且開 Alphard 建議從久茂地飯店步行前往省得找車位。',
+      bookingUrl: 'https://maps.app.goo.gl/ZdYoAfo5Yh71EcuG7',
+      bookingLabel: 'Google 地圖參考（免預約）',
+      isDining: true,
+      needsBooking: false,
+      transitToNext: { mode: 'DRIVING', duration: '18 min', distance: '6.2 km', summary: '回久茂地取車後沿國道 58 號北上 PARCO CITY' }
+    };
+
+    const BASE_DAYS = [
+      {
+        id: 'day-1',
+        dayNumber: 1,
+        color: '#0D5C63',
+        title: 'Day 1：抵達那霸、COLDIO 取 Alphard、順逛 ASHIBINAA Outlet＋島豚屋阿古豬炸豬排',
+        dateLabel: '2027/01/12（週二）• 那霸機場 → 豐崎 TOMITON → ASHIBINAA Outlet → 久茂地／國際通（宿那霸）',
+        driveSummary: '純車程約 22 分鐘＋步行 7 分鐘',
+        stops: [
+          {
+            id: 'stop-1',
+            name: '那霸機場 → COLDIO 豐崎店（取車）',
+            category: '抵達＆取 Alphard 40 系',
+            timeSlot: '14:15 – 15:30',
+            duration: '1 hr 15 min',
+            rating: 4.2,
+            reviewCount: 11800,
+            address: '沖縄県豊見城市豊崎1-411 ライフスタイルセンターTOMITON 1F',
+            lat: 26.1566,
+            lng: 127.6562,
+            notes: '星宇 JX870 14:15 抵港，免叫車 App！領 4 件行李與 Nuna 推車後，出國際線 1F 至「近距離タクシー乗り場」排隊搭車，建議直接拆 2 台（免費實報實銷，單台約 ¥1,700–¥2,000／15 分鐘）。上車給司機看：沖縄県豊見城市豊崎1-411 ライフスタイルセンターTOMITON 1F（郵便局の隣）；下車先墊付並說「領収書をお願いします」索取收據，櫃檯退現金。15:00 取 Toyota Alphard 40 系 Z grade（禁煙、預約編號 （已訂位） / 密碼 ，現場付 ¥38,800），記得繞車錄影拍清楚前保桿與車身下緣（備妥台灣駕照正本、日文譯本與 Visit Japan Web）。',
+            transitToNext: { mode: 'DRIVING', duration: '2 min', distance: '0.3 km', summary: '就在租車公司正隔壁（走路約 4 分鐘）' }
+          },
+          {
+            id: 'stop-1b',
+            name: '沖繩 ASHIBINAA Outlet',
+            category: '大型免稅 Outlet 採買（取車即逛）',
+            timeSlot: '15:35 – 17:15',
+            duration: '1 hr 40 min',
+            rating: 4.0,
+            reviewCount: 11700,
+            address: '1-188 Toyosaki, Tomigusuku, Okinawa 901-0225日本',
+            lat: 26.1590569,
+            lng: 127.6575776,
+            notes: '就在 COLDIO 豐崎店隔壁！10:00–20:00 營業，免費大型平面停車場好停 Alphard、全區平緩好推車；逾百家國際與日系品牌（COACH、BEAMS、GAP、The North Face、NB、adidas 等），多數可直接退稅或至 2F 統一退稅。',
+            transitToNext: { mode: 'DRIVING', duration: '20 min', distance: '8.5 km', summary: '經那覇西道路／國道 58 號前往那霸市區飯店' }
+          },
+          {
+            id: 'stop-2',
+            name: 'STRATA Naha 入住＆國際通（福木屋／御菓子御殿／琉貿百貨）',
+            category: '入住休息放行李',
+            timeSlot: '17:35 – 18:20',
+            duration: '45 min',
+            rating: 4.4,
+            reviewCount: 1100,
+            address: '沖縄県那覇市牧志1-19-8（預約 （Room 1 已訂） / （Room 2 已訂））',
+            lat: 26.218907,
+            lng: 127.684459,
+            notes: 'STRATA Naha 辦理入住放行李（已預訂雙床房 （Room 1 已訂）＋緊湊房 （Room 2 已訂），車位限高 2.1m／¥1,500），並確認遊戲床＆尿布桶。順訪「福木屋（ふくぎや 国際通り店）」（久茂地 3-29-67，10:00–20:00，4.4★，步行至島豚屋 7 分鐘／距 Day 4 HAN\'S 僅 2 分鐘）。招牌「紅の木」紅芋年輪蛋糕保存期約 7 天（店內禁止攝影與食用，外帶回飯店吃）。順路甜點可吃國際通的「Fontana Gelato」（松尾 2-8-7，10:30–21:30，4.2★，僅收現金，手工義式冰淇淋，影片 5★），順買紅芋塔可逛「御菓子御殿 國際通松尾店」（松尾 1-2-5，09:00–22:00）或「國際通くもじ店」（久茂地 3-5-1）；另外 Day 2／Day 5 早上可順路去牧志巷弄的「HUU\'S COFFEE」（牧志 2-5-23，08:00–19:00，4.7★，無停車位，阿古豬排三明治＆拿鐵，影片 T0）。若想買最鮮伴手禮帶回台灣，也可以改 Day 4 吃牛排前順路買。順逛「琉貿百貨（Palette Kumoji）」（本館 10:00–20:00、2F FOOD HALL 10:00–23:00；停車 NPC24H リウボウくもじ駐車場 限高 2.0m）。「Drugstore Mori 國際通店」（09:00–00:00）可視體力改餐後逛。',
+            transitToNext: { mode: 'WALKING', duration: '7 min', distance: '0.5 km', summary: '沿一銀通り步行前往久茂地' }
+          },
+          {
+            id: 'stop-3',
+            name: 'Shimabutaya Tonkatsu Dining（島豚屋炸豬排）',
+            category: '阿古豬炸豬排（晚餐）',
+            timeSlot: '18:30 – 20:15',
+            duration: '1 hr 45 min',
+            rating: 4.7,
+            reviewCount: 2400,
+            address: '日本〒900-0015 Okinawa, Naha, Kumoji, 2 Chome−10−20 白馬マンション 101',
+            lat: 26.2172631,
+            lng: 127.6810922,
+            notes: '久茂地 1 樓（17:00–00:00）；5 人以下免綁卡，選「通常予約 → 僅預約座位」。全店禁菸、親子友善，每人座位費 ¥380（含自助豆腐湯與小菜），逾時 15 分鐘轉候位、No-show 收 ¥4,400/人。',
+            bookingUrl: 'https://www.tablecheck.com/zh-TW/shops/shimabutaya-tonkatsukumoji/reserve',
+            bookingLabel: 'TableCheck 繁中訂位',
+            isDining: true,
+            needsBooking: true
+          }
+        ]
+      },
+      {
+        id: 'day-2',
+        dayNumber: 2,
+        color: '#0284C7',
+        title: 'Day 2：古宇利蝦蝦飯、The Sinmay 現刨黑糖、八重岳早櫻＋瀨底希爾頓',
+        dateLabel: '2027/01/13（週三）• 那霸 → 古宇利島 → 今歸仁 → 八重岳 → 瀨底島（宿瀨底希爾頓）',
+        driveSummary: '純車程約 2 小時 16 分｜過路費約 ¥1,460（一般車道）',
+        stops: [
+          {
+            id: 'stop-4',
+            name: '古宇利蝦蝦飯（KOURI SHRIMP）',
+            category: '海景早午餐（免預約）',
+            timeSlot: '11:00 – 12:15',
+            duration: '1 hr 15 min',
+            rating: 4.3,
+            reviewCount: 5600,
+            address: '314 Kouri, Nakijin, Kunigami District, Okinawa 905-0406日本',
+            lat: 26.6968294,
+            lng: 128.0197784,
+            notes: '出發前若有空，可先順路外帶國際通巷弄「HUU\'S COFFEE」（08:00 開門，牧志 2-5-23，阿古豬排三明治＋拿鐵，影片 T0，建議從久茂地步行或外帶）。09:30 從那霸悠閒退房走沖繩自動車道北上（約 1 小時 31 分 / 83.4 km，未含 ETC 卡走綠色「一般」車道付現或刷卡，過路費 ¥1,460），11:00 開門第一批吃蒜香蝦蝦飯免排隊，二樓看海景；時間充裕可順逛古宇利大橋。｜肥波影片免排隊備案：「RICE BOWL FACTORY」（海灘旁步行 30 秒，全去殼蒜香蝦 ¥1,880＋影片更推的生鮪魚 Poke 丼 ¥1,880，風味與蝦蝦飯相近；帶 6.5 個月寶寶與媽媽不想剝殼或遇到大排隊可直接轉去這家，地圖：https://maps.app.goo.gl/kyS6PgqJopdSw2jV9）。',
+            isDining: true,
+            needsBooking: false,
+            transitToNext: { mode: 'DRIVING', duration: '13 min', distance: '9.3 km', summary: '經縣道 247 號前往今歸仁村（僅多繞 4 分鐘超順路）' }
+          },
+          {
+            id: 'stop-sinmay',
+            name: 'The Sinmay（現刨生黑糖拿鐵）',
+            category: '人氣外帶飲品（免預約）',
+            timeSlot: '12:30 – 13:00',
+            duration: '30 min',
+            rating: 4.4,
+            reviewCount: 570,
+            address: '292-2 Tamashiro, Nakijin, Kunigami District, Okinawa 905-0415日本',
+            lat: 26.6779268,
+            lng: 127.9714803,
+            notes: '每日 10:00–16:30（不定休），店旁附設免費停車場好停 Alphard。招牌現刨沖繩生黑糖拿鐵／珍珠牛奶（約 ¥600–¥850，僅收現金或電子支付、無信用卡）；點餐拿號碼牌，建議點冰飲才看得到現場刨黑糖薄片。',
+            isDining: true,
+            needsBooking: false,
+            transitToNext: { mode: 'DRIVING', duration: '17 min', distance: '11.3 km', summary: '經縣道 84 號往八重岳山路賞櫻' }
+          },
+          {
+            id: 'stop-5',
+            name: '八重岳櫻之森公園',
+            category: '冬季早櫻自駕賞花',
+            timeSlot: '13:20 – 14:25',
+            duration: '1 hr 5 min',
+            rating: 4.4,
+            reviewCount: 972,
+            address: '921 Namizato, Motobu, Kunigami District, Okinawa 905-0222日本',
+            lat: 26.6495489,
+            lng: 127.9162362,
+            notes: '古宇利往瀨底的順路山道！1/16 櫻花祭前平日造訪免塞車，可直接開車沿途賞早開寒緋櫻，不必走陡坡。',
+            transitToNext: { mode: 'DRIVING', duration: '15 min', distance: '8.5 km', summary: '下山經縣道 84 號與瀨底大橋前往瀨底希爾頓' }
+          },
+          {
+            id: 'stop-6',
+            name: '沖繩瀨底希爾頓渡假村（Check-in）',
+            category: '度假村入住（第 1 晚）',
+            timeSlot: '14:45 – 17:45',
+            duration: '過夜',
+            rating: 4.3,
+            reviewCount: 2900,
+            address: '5750 Sesoko, Motobu, Kunigami District, Okinawa 905-0227日本',
+            lat: 26.6495817,
+            lng: 127.8586859,
+            notes: '15:00 準時入住（AMEX PNR （已訂位），免費平面停車；飯店已確認備妥奶瓶消毒器、床圍護欄與嬰兒備品，且金卡早餐可與 THC 合併使用），讓長輩與 6.5 個月寶寶在海景房午休，傍晚散步去瀨底沙灘看夕陽。',
+            transitToNext: { mode: 'WALKING', duration: '2 min', distance: '0.1 km', summary: '飯店館內直接下樓用餐，零開車' }
+          },
+          {
+            id: 'stop-7',
+            dynamicKey: 'day2Dinner',
+            timeSlot: '18:00 – 20:00',
+            duration: '2 hr',
+            isDining: true
+          }
+        ]
+      },
+      {
+        id: 'day-3',
+        dayNumber: 3,
+        color: '#059669',
+        title: 'Day 3：美麗海水族館、備瀨福木林道、本部牧場燒肉、AEON 名護＋宝鮨',
+        dateLabel: '2027/01/14（週四）• 瀨底島 → 美麗海 → 備瀨 → 本部町 → 名護（續住瀨底希爾頓）',
+        driveSummary: '純車程約 1 小時 38 分（含回程）',
+        stops: [
+          {
+            id: 'stop-8',
+            name: '沖繩美麗海水族館',
+            category: '水族館與海豚秀',
+            timeSlot: '09:00 – 12:00',
+            duration: '3 hr',
+            rating: 4.6,
+            reviewCount: 75500,
+            address: '424 Ishikawa, Motobu, Kunigami District, Okinawa 905-0206日本',
+            lat: 26.694338,
+            lng: 127.8780131,
+            notes: '希爾頓吃完早餐 08:40 出發（僅 18 分鐘），直停 P7 立體停車場；09:00 入園人最少，可看 09:30 鬼蝠魟餵食秀、逛黑潮之海＋11:30 海豚秀＋海龜館，帶寶寶餵奶換尿布完全不趕。',
+            transitToNext: { mode: 'DRIVING', duration: '7 min', distance: '1.6 km', summary: '沿縣道 114 號往北開 7 分鐘即達' }
+          },
+          {
+            id: 'stop-9',
+            name: '備瀨福木林道（Bise-Fukugi Tree Road）',
+            category: '林蔭海濱散步',
+            timeSlot: '12:10 – 12:55',
+            duration: '45 min',
+            rating: 4.3,
+            reviewCount: 4300,
+            address: '389 Bise, Motobu, Kunigami District, Okinawa 905-0207日本',
+            lat: 26.7015874,
+            lng: 127.8802247,
+            notes: '就在水族館隔壁，順路散步拍照；樹蔭平緩好推車，建議直接停週邊 ¥300 付費停車場省得等免費車位。',
+            transitToNext: { mode: 'DRIVING', duration: '11 min', distance: '5.7 km', summary: '沿國道 449 號往南開 11 分鐘即達' }
+          },
+          {
+            id: 'stop-10',
+            name: '燒肉本部牧場 本部總店',
+            category: '和牛燒肉（平日午間套餐）',
+            timeSlot: '13:10 – 14:40',
+            duration: '1 hr 30 min',
+            rating: 4.6,
+            reviewCount: 3800,
+            address: '881-1 Ohama, Motobu, Kunigami District, Okinawa 905-0212日本',
+            lat: 26.657838,
+            lng: 127.8854215,
+            notes: '平日限定午餐 11:30–15:00（L.O. 14:00），TableCheck 預訂 13:10 入座；全席禁菸、有兒童餐與座椅、40 個免費車位，上等燒肉午餐 ¥2,800／切邊套餐 ¥1,500（均附沙拉、白飯、湯）。',
+            bookingUrl: 'https://www.tablecheck.com/shops/motobu-farm/reserve',
+            bookingLabel: 'TableCheck 訂位',
+            isDining: true,
+            needsBooking: true,
+            transitToNext: { mode: 'DRIVING', duration: '25 min', distance: '16.6 km', summary: '沿國道 449 號前往名護市區' }
+          },
+          {
+            id: 'stop-11',
+            name: '永旺 名護店（AEON Nago）',
+            category: '大型商場與超市採買',
+            timeSlot: '15:05 – 17:15',
+            duration: '2 hr 10 min',
+            rating: 4.0,
+            reviewCount: 3000,
+            address: '名護市字名護見取川原 4472, Nago, Okinawa 905-0012日本',
+            lat: 26.609693,
+            lng: 127.9840272,
+            notes: '1,400 格免費平面車位、一層樓超好推車！一站逛 AEON 超市（買草莓與水果宵夜）、UNIQLO、大創與母嬰玩具區，斜對面還有唐吉訶德（可領 AEON 外國人 95 折券）。',
+            transitToNext: { mode: 'DRIVING', duration: '9 min', distance: '2.7 km', summary: '經縣道 91 號前往名護大南' }
+          },
+          {
+            id: 'stop-12',
+            name: '宝鮨（名護在地壽司）',
+            category: '名護在地壽司（晚餐）',
+            timeSlot: '17:30 – 19:15',
+            duration: '1 hr 45 min',
+            rating: 4.4,
+            reviewCount: 151,
+            address: '1 Chome-4-15 Ominami, Nago, Okinawa 905-0015日本',
+            lat: 26.5916253,
+            lng: 127.9808044,
+            notes: '週二至日 17:30–22:00；建議預訂 17:30 開門第一輪較好停門口 5 個免費車位（入口無斜坡，推車需稍微抬一下，HotPepper 標示僅收現金）；餐後開 28 分鐘回瀨底希爾頓。',
+            bookingUrl: 'https://www.hotpepper.jp/strJ000597064/',
+            bookingLabel: 'HotPepper / 電話 +81 980-52-4747',
+            isDining: true,
+            needsBooking: true
+          }
+        ]
+      },
+      {
+        id: 'day-4',
+        dayNumber: 4,
+        color: '#D97706',
+        title: "Day 4：萬座毛、美國村（Kijimuna）、瀨長島夕陽＋HAN'S 久茂地本店 ANNEX",
+        dateLabel: '2027/01/15（週五）• 瀨底島 → 恩納 → 北谷 → 瀨長島 → 那霸久茂地（宿那霸）',
+        driveSummary: '純車程約 2 小時 12 分｜過路費約 ¥1,020',
+        stops: [
+          {
+            id: 'stop-13',
+            name: '萬座毛',
+            category: '海景地標',
+            timeSlot: '10:15 – 10:50',
+            duration: '35 min',
+            rating: 4.2,
+            reviewCount: 24600,
+            address: 'Onna, Kunigami District, Okinawa 904-0411日本',
+            lat: 26.5052353,
+            lng: 127.8504781,
+            notes: '09:30 從希爾頓退房沿西海岸南下（48 分鐘），步道平坦短程（門票 ¥100）、建築內有電梯與洗手間，快閃拍照不費體力。',
+            transitToNext: { mode: 'DRIVING', duration: '32 min', distance: '28.4 km', summary: '經沖繩自動車道南下至北谷（過路費 ¥600）' }
+          },
+          {
+            id: 'stop-14',
+            name: '美國村（午餐：Taco Rice Cafe Kijimuna）',
+            category: '海濱散步與歐姆蛋塔可飯（免預約）',
+            timeSlot: '11:25 – 14:45',
+            duration: '3 hr 20 min',
+            rating: 4.3,
+            reviewCount: 29600,
+            address: 'Mihama, Chatan, Nakagami District, Okinawa 904-0115日本',
+            lat: 26.3158768,
+            lng: 127.7540067,
+            notes: 'Outlet 已改排 Day 1，這裡可以更悠閒慢逛！中午免費停車場好停、海濱步道平坦好推車；午餐吃 Depot Island C 棟 2F 的「Taco Rice Cafe Kijimuna」（11:00–22:00，免預約、無障礙入口與兒童座椅）。備案／小點可試美國村「Benson\'s 熱狗堡」（影片 T1，德式香腸多汁有彈性、辣醬很香略鹹）。',
+            isDining: true,
+            needsBooking: false,
+            transitToNext: { mode: 'DRIVING', duration: '35 min', distance: '27.5 km', summary: '經沖繩自動車道與那覇西道路前往瀨長島（過路費 ¥420）' }
+          },
+          {
+            id: 'stop-16',
+            name: '瀨長島（幸福鬆餅＆海邊夕陽）',
+            category: '幸福鬆餅下午茶與夕陽',
+            timeSlot: '15:30 – 18:00',
+            duration: '2 hr 30 min',
+            rating: 4.3,
+            reviewCount: 23600,
+            address: '174-6 Senaga, Tomigusuku, Okinawa 901-0233日本',
+            lat: 26.1765465,
+            lng: 127.6404145,
+            notes: '官網公告沖繩店（ウミカジテラス沖縄店）不開放線上或電話預約，僅能現場排隊候位；Outlet 已移至 Day 1，建議 15:00–15:30 先到場抽牌／登記，邊看飛機起降邊等 18:00 日落。影片評比提醒：幸福鬆餅（T2）現場若排太久可直接放棄，點餐建議避開過甜的巧克力醬口味；瀨長島「Gatto」的瑪利托佐（T3）鮮奶油偏油，建議直接跳過。',
+            bookingUrl: 'https://magia.tokyo/qa',
+            bookingLabel: '官網 Q&A（僅現場）',
+            isDining: true,
+            needsBooking: false,
+            transitToNext: { mode: 'DRIVING', duration: '20 min', distance: '10.0 km', summary: '經那覇西道路／國道 58 號前往那霸久茂地' }
+          },
+          {
+            id: 'stop-17',
+            dynamicKey: 'day4Dinner',
+            timeSlot: '18:30 – 20:15',
+            duration: '1 hr 45 min',
+            isDining: true
+          }
+        ]
+      },
+      {
+        id: 'day-5',
+        dayNumber: 5,
+        color: '#E86F51',
+        title: 'Day 5：PARCO CITY 採買＋海景午餐、COLDIO 豐崎還車返台',
+        dateLabel: '2027/01/16（週六）• 那霸 → 浦添 → 豐崎還車 → 那霸機場',
+        driveSummary: '純車程約 45 分鐘（PARCO CITY → 豐崎還車）',
+        stops: [
+          {
+            id: 'stop-18',
+            name: 'PARCO CITY（浦添西海岸）',
+            category: '海景購物中心與提早午餐（免預約）',
+            timeSlot: '09:30 – 12:00',
+            duration: '2 hr 30 min',
+            rating: 4.3,
+            reviewCount: 7200,
+            address: '3 Chome-1-1 Irijima, Urasoe, Okinawa 901-2123日本',
+            lat: 26.2617542,
+            lng: 127.6981799,
+            notes: '若想吃早餐可先順路去「HUU\'S COFFEE」（08:00 開門，阿古豬排三明治＋拿鐵，影片 T0），再退房裝行李上車出發；3,800 個免費車位好停、1F 松本清 09:00 開、商場 10:00 開。11:00 左右在 2F 海景美食街提早吃午餐，沿途超商與機場可順手買影片推薦小點：明治奶茶（5★）、Blue Seal 冰淇淋（4★）、花商花生豆腐。【午餐備選：egg me time.（影片 T0）】豊見城市名嘉地 169-1（附 9 格車位、無無障礙通道），週六 12:00 開門、距 COLDIO 豐崎還車點僅 8 分鐘（2.6 km）！若想吃蛋包飯，建議 11:20 離開 PARCO CITY、11:45–11:50 到門口排 12:00 第一輪，12:40 前離開加油即可 13:00 還車；若不繞去就直接 12:00 出發去加油與還車。',
+            isDining: true,
+            needsBooking: false,
+            transitToNext: { mode: 'DRIVING', duration: '22 min', distance: '14.5 km', summary: '經沖繩西海岸道路南下前往 COLDIO 豐崎 TOMITON 1F' }
+          },
+          {
+            id: 'stop-19',
+            name: 'COLDIO 豐崎還車 → 那霸機場（JX871 返台）',
+            category: '還車與國際線返台',
+            timeSlot: '12:30 – 15:25',
+            duration: '2 hr 55 min',
+            rating: 4.2,
+            reviewCount: 11800,
+            address: '沖縄県豊見城市豊崎1-411 ライフスタイルセンターTOMITON 1F',
+            lat: 26.1566,
+            lng: 127.6562,
+            notes: '12:00 離開 PARCO CITY 先加滿油（保留收據），13:00 前至 COLDIO 那霸空港店（豐崎 TOMITON 1F）還 Alphard，搭免費接駁車送機（末班 17:00）回那霸機場，搭 15:25 星宇 JX871 返台（16:10 抵桃園）。'
+          }
+        ]
+      }
+    ];
+
+    const DEFAULT_CHECKLIST = [
+      { id: 'c0', cat: 'admin', text: '取消舊單 Klook Times 租車（（已取消），已於 2026/12/25 完成取消）', done: true },
+      { id: 'c0b', cat: 'admin', text: '至 Tabirai 予約情報ボックス（（已訂位））補留台灣手機 （台灣手機）', done: false },
+      { id: 'c1', cat: 'admin', text: '預訂那霸市區飯店 2 晚（1/12 STRATA ¥22,320 ＋ 1/15 Richmond ¥28,881，已全部確認）', done: true },
+      { id: 'c1b', cat: 'admin', text: '追蹤那霸兩間飯店官網表單回覆（STRATA 遊戲床／尿布桶＋Richmond 嬰兒床，留意 Gmail）', done: false },
+      { id: 'c2', cat: 'admin', text: '12/28 19:00 致電美運（0800-511-811）確認瀨底希爾頓床圍改嬰兒床、澡盆、尿布桶與 Room 2 金卡（（待補掛））', done: false },
+      { id: 'c3', cat: 'admin', text: "完成 5 間餐廳預約（島豚屋、希爾頓晚餐、本部牧場、宝鮨、HAN'S 久茂地 ANNEX）", done: false },
+      { id: 'c4', cat: 'admin', text: '幸福鬆餅瀨長島店不開放預約，Day 4 改現場候位（可刪除 1/1 22:55 提醒）', done: true },
+      { id: 'c5', cat: 'admin', text: '填寫 Visit Japan Web（4 人份入境與海關 QR Code 截圖）', done: false },
+      { id: 'c6', cat: 'admin', text: '去程 1/10 11:40 & 回程 1/14 15:25 星宇航空 48H 線上報到', done: false },
+      { id: 'c7', cat: 'baby', text: 'Nuna ixxa swiv 推車（奶茶色）＋防風罩／小毯子', done: false },
+      { id: 'c8', cat: 'baby', text: '奶粉分裝盒、奶瓶 3–4 支、保溫瓶（泡奶用熱水）與清潔用品', done: false },
+      { id: 'c9', cat: 'baby', text: '尿布（先帶 2 天份，Day 1 國際通藥妝或 Day 3 AEON 補貨）、濕紙巾', done: false },
+      { id: 'c10', cat: 'baby', text: '1 月沖繩海風保暖：防風外套、帽子、洋蔥式穿搭與備用衣物', done: false },
+      { id: 'c11', cat: 'baby', text: '鳳梨熟悉的小玩具、安撫奶嘴、副食品湯匙與圍兜', done: false },
+      { id: 'c12', cat: 'drive', text: '4 本護照正本（確認效期 6 個月以上）', done: false },
+      { id: 'c13', cat: 'drive', text: '台灣駕照正本 ＋ 監理站核發「日文譯本」（取車必備）', done: false },
+      { id: 'c14', cat: 'drive', text: '日幣現金（COLDIO 現場 ¥38,800＋一般車道過路費約 ¥2,500–¥3,000＋宝鮨僅收現金＋去程計程車收據核銷）', done: false },
+      { id: 'c15', cat: 'drive', text: '美運簽帳白金卡（瀨底希爾頓入住＆THC 額度確認）＋車用手機架／車充', done: false }
+    ];
+
+    const DEFAULT_BUDGET = [
+      { id: 'b-hilton', label: '沖繩瀨底希爾頓（2 晚 2 房・AMEX THC）', jpy: 91484, locked: true },
+      { id: 'b-car', label: 'COLDIO 租車 Alphard 40 系＋NOC＋嬰兒椅（省 ¥17,500）', jpy: 38800, locked: true },
+      { id: 'b-naha', label: '那霸市區飯店 2 晚 4 房（STRATA ¥22,320＋Richmond ¥28,881）', jpy: 51201, locked: true },
+      { id: 'b-food', label: '5 天餐飲預估（已扣希爾頓 US$200 餐飲金）', jpy: 75000, locked: false },
+      { id: 'b-toll', label: '高速公路過路費預估（未含 ETC 卡・一般車道）', jpy: 2700, locked: false },
+      { id: 'b-gas', label: '油資與市區停車費預估（Alphard 汽油車）', jpy: 10000, locked: false },
+      { id: 'b-shop', label: '藥妝、AEON、ASHIBINAA、PARCO CITY 購物與門票預估', jpy: 60000, locked: false }
+    ];
+
+    // ==================== APP STATE ====================
+    function loadState() {
+      const defaults = {
+        activeTab: 'itinerary',
+        activeDay: 'day-1',
+        includeTomari: false,
+        day2Dinner: 'semare',
+        day4Dinner: 'hans',
+        visitedStops: {},
+        diningStatus: {},
+        diningNotes: {},
+        diningFilter: 'all',
+        checklist: DEFAULT_CHECKLIST,
+        fxRate: 0.21,
+        budget: DEFAULT_BUDGET
+      };
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            ...defaults,
+            ...parsed,
+            checklist: Array.isArray(parsed.checklist) && parsed.checklist.length ? parsed.checklist : defaults.checklist,
+            budget: Array.isArray(parsed.budget) && parsed.budget.length ? parsed.budget : defaults.budget
+          };
+        }
+        for (const legacyKey of LEGACY_STORAGE_KEYS) {
+          const legacyRaw = localStorage.getItem(legacyKey);
+          if (legacyRaw) {
+            const legacy = JSON.parse(legacyRaw);
+            return {
+              ...defaults,
+              visitedStops: legacy.visitedStops || {},
+              diningStatus: legacy.diningStatus || {},
+              diningNotes: legacy.diningNotes || {},
+              day2Dinner: legacy.day2Dinner || 'semare',
+              day4Dinner: legacy.day4Dinner || 'hans',
+              fxRate: legacy.fxRate || 0.21,
+              includeTomari: !!legacy.includeTomari
+            };
+          }
+        }
+        return defaults;
+      } catch (e) {
+        return defaults;
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore storage errors in restricted frames
+      }
+    }
+
+    let state = loadState();
+    let map = null;
+    let mapLayerGroup = null;
+    let markerIndex = {};
+    let budgetChart = null;
+    let toastTimer = null;
+
+    // ==================== HELPERS ====================
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      const txt = document.getElementById('toast-msg');
+      if (!el || !txt) return;
+      txt.textContent = msg;
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }, 2200);
+    }
+
+    function copyText(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(`已複製${label ? '「' + label + '」' : ''}：${text}`);
+        }).catch(() => fallbackCopy(text, label));
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+
+    function fallbackCopy(text, label) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(`已複製${label ? '「' + label + '」' : ''}：${text}`);
+      } catch (e) {
+        showToast('請手動選取複製');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function getResolvedDays() {
+      return BASE_DAYS.map((day) => {
+        let stops = day.stops.map((stop) => {
+          if (stop.dynamicKey === 'day2Dinner') {
+            const opt = DAY2_DINNER_OPTIONS[state.day2Dinner] || DAY2_DINNER_OPTIONS.semare;
+            return { ...stop, ...opt };
+          }
+          if (stop.dynamicKey === 'day4Dinner') {
+            const opt = DAY4_DINNER_OPTIONS[state.day4Dinner] || DAY4_DINNER_OPTIONS.hans;
+            return { ...stop, ...opt };
+          }
+          return { ...stop };
+        });
+
+        let title = day.title;
+        if (day.id === 'day-5' && state.includeTomari) {
+          stops = [{ ...TOMARI_STOP }, ...stops];
+          title = 'Day 5：第一牧志公設市場海鮮、PARCO CITY 採買＋COLDIO 豐崎還車返台';
+        }
+        return { ...day, title, stops };
+      });
+    }
+
+    function getAllDiningItems() {
+      const days = getResolvedDays();
+      const items = [];
+      days.forEach((d) => {
+        d.stops.forEach((s) => {
+          if (s.isDining) {
+            items.push({
+              ...s,
+              dayId: d.id,
+              dayNumber: d.dayNumber,
+              dayShort: `Day ${d.dayNumber}`,
+              dateStr: d.dateLabel.split('•')[0].trim()
+            });
+          }
+        });
+      });
+      return items;
+    }
+
+    // ==================== KPI UPDATER ====================
+    function updateKPIs() {
+      const days = getResolvedDays();
+      const allStops = days.flatMap((d) => d.stops);
+      const visitedCount = allStops.filter((s) => state.visitedStops[s.id]).length;
+      document.getElementById('kpi-stops').textContent = `${visitedCount} / ${allStops.length}`;
+
+      const diningNeed = getAllDiningItems().filter((d) => d.needsBooking);
+      const bookedCount = diningNeed.filter((d) => state.diningStatus[d.id] === 'booked').length;
+      document.getElementById('kpi-dining').textContent = `${bookedCount} / ${diningNeed.length}`;
+
+      const totalCheck = state.checklist.length;
+      const doneCheck = state.checklist.filter((c) => c.done).length;
+      const pct = totalCheck ? Math.round((doneCheck / totalCheck) * 100) : 0;
+      document.getElementById('kpi-checklist').textContent = `${pct}%`;
+    }
+
+    // ==================== MAP RENDERING ====================
+    function initMap() {
+      if (map) return;
+      map = L.map('trip-map', { scrollWheelZoom: false }).setView([26.42, 127.80], 10);
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+        attribution: 'Tiles &copy; Esri',
+        maxZoom: 18
+      }).addTo(map);
+      mapLayerGroup = L.layerGroup().addTo(map);
+    }
+
+    function renderMap() {
+      initMap();
+      mapLayerGroup.clearLayers();
+      markerIndex = {};
+
+      const days = getResolvedDays();
+      const selectedDays = state.activeDay === 'all' ? days : days.filter((d) => d.id === state.activeDay);
+      const boundsPoints = [];
+      let totalShown = 0;
+
+      selectedDays.forEach((day) => {
+        const latlngs = [];
+        day.stops.forEach((stop, idx) => {
+          if (typeof stop.lat !== 'number' || typeof stop.lng !== 'number') return;
+          totalShown += 1;
+          const pos = [stop.lat, stop.lng];
+          latlngs.push(pos);
+          boundsPoints.push(pos);
+
+          const labelNum = state.activeDay === 'all' ? `D${day.dayNumber}` : `${idx + 1}`;
+          const icon = L.divIcon({
+            className: '',
+            html: `<div class="custom-marker" style="background-color:${day.color}">${labelNum}</div>`,
+            iconSize: [30, 30],
+            iconAnchor: [15, 15],
+            popupAnchor: [0, -14]
+          });
+
+          const marker = L.marker(pos, { icon }).addTo(mapLayerGroup);
+          const gmapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(stop.name + ' ' + stop.address)}`;
+          marker.bindPopup(`
+            <div style="min-width:190px;max-width:240px;">
+              <div style="font-size:11px;font-weight:700;color:${day.color};">Day ${day.dayNumber}・${escapeHtml(stop.timeSlot)}</div>
+              <div style="font-size:13px;font-weight:700;color:#0F172A;margin-top:2px;">${escapeHtml(stop.name)}</div>
+              <div style="font-size:11px;color:#64748B;margin-top:2px;">${escapeHtml(stop.category)}</div>
+              <a href="${gmapsUrl}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:6px;font-size:11px;font-weight:600;color:#0D5C63;text-decoration:underline;">開啟 Google Maps 導航 →</a>
+            </div>
+          `);
+          marker.on('click', () => {
+            const card = document.getElementById(`card-${stop.id}`);
+            if (card) {
+              card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              card.classList.add('ring-2', 'ring-[#0D5C63]');
+              setTimeout(() => card.classList.remove('ring-2', 'ring-[#0D5C63]'), 1600);
+            }
+          });
+          markerIndex[stop.id] = marker;
+        });
+
+        if (latlngs.length >= 2) {
+          L.polyline(latlngs, {
+            color: day.color,
+            weight: 3.5,
+            opacity: 0.8,
+            dashArray: state.activeDay === 'all' ? '6, 6' : null
+          }).addTo(mapLayerGroup);
+        }
+      });
+
+      document.getElementById('map-title').textContent =
+        state.activeDay === 'all' ? '5 天全島自駕路線總覽' : `Day ${selectedDays[0].dayNumber} 自駕路線地圖`;
+      document.getElementById('map-stop-count').textContent = `共 ${totalShown} 個站點`;
+
+      if (boundsPoints.length > 0) {
+        map.fitBounds(boundsPoints, { padding: [36, 36], maxZoom: 14 });
+      }
+    }
+
+    // ==================== TAB 1: ITINERARY ====================
+    function renderItinerary() {
+      const days = getResolvedDays();
+      const pillsEl = document.getElementById('day-pills');
+      pillsEl.innerHTML = [
+        ...days.map((d) => `
+          <button type="button" data-day="${d.id}" class="day-pill ${state.activeDay === d.id ? 'active' : ''} rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50">
+            Day ${d.dayNumber}
+          </button>
+        `),
+        `<button type="button" data-day="all" class="day-pill ${state.activeDay === 'all' ? 'active' : ''} rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50">全部 5 天</button>`
+      ].join('');
+
+      document.getElementById('toggle-tomari').checked = state.includeTomari;
+
+      const headerCard = document.getElementById('day-header-card');
+      const selectedDays = state.activeDay === 'all' ? days : days.filter((d) => d.id === state.activeDay);
+
+      if (state.activeDay === 'all') {
+        headerCard.innerHTML = `
+          <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">5 天 4 夜完整路線總覽</h2>
+              <p class="text-xs text-slate-500">豐崎取車＆ASHIBINAA Outlet → 那霸市區 → 古宇利／The Sinmay／八重岳／瀨底希爾頓（2 晚）→ 美麗海／名護 → 美國村／瀨長島 → PARCO CITY 豐崎還車返台</p>
+            </div>
+            <span class="inline-flex w-fit items-center rounded-full bg-teal-50 px-3 py-1 text-xs font-semibold text-[#0D5C63]">點選單一日期可看詳細換餐切換</span>
+          </div>
+        `;
+      } else {
+        const d = selectedDays[0];
+        let switcherHtml = '';
+        if (d.id === 'day-2') {
+          switcherHtml = `
+            <div class="mt-3 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3">
+              <span class="text-xs font-semibold text-slate-600">希爾頓晚餐（折抵 US$200）：</span>
+              ${Object.entries(DAY2_DINNER_OPTIONS).map(([key, opt]) => `
+                <button type="button" data-day2-dinner="${key}" class="rounded-lg border px-2.5 py-1 text-xs font-medium transition ${state.day2Dinner === key ? 'border-[#0D5C63] bg-[#0D5C63] text-white' : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'}">
+                  ${escapeHtml(opt.shortName)}
+                </button>
+              `).join('')}
+            </div>
+          `;
+        } else if (d.id === 'day-4') {
+          switcherHtml = `
+            <div class="mt-3 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3">
+              <span class="text-xs font-semibold text-slate-600">Day 4 晚餐快速切換：</span>
+              ${Object.entries(DAY4_DINNER_OPTIONS).map(([key, opt]) => `
+                <button type="button" data-day4-dinner="${key}" class="rounded-lg border px-2.5 py-1 text-xs font-medium transition ${state.day4Dinner === key ? 'border-[#0D5C63] bg-[#0D5C63] text-white' : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'}">
+                  ${escapeHtml(opt.shortName)}
+                </button>
+              `).join('')}
+            </div>
+          `;
+        }
+        headerCard.innerHTML = `
+          <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <div class="text-xs font-semibold text-[#0D5C63]">${escapeHtml(d.dateLabel)}</div>
+              <h2 class="mt-0.5 text-base font-bold text-slate-900">${escapeHtml(d.title)}</h2>
+            </div>
+            <span class="inline-flex w-fit items-center gap-1 rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">
+              <i data-lucide="car" class="h-3.5 w-3.5 text-[#0D5C63]"></i>${escapeHtml(d.driveSummary)}
+            </span>
+          </div>
+          ${switcherHtml}
+        `;
+      }
+
+      // Render Stops
+      const container = document.getElementById('stops-container');
+      const htmlParts = [];
+      selectedDays.forEach((day) => {
+        if (state.activeDay === 'all') {
+          htmlParts.push(`<div class="pt-2 text-xs font-bold uppercase tracking-wider text-[#0D5C63]">Day ${day.dayNumber} — ${escapeHtml(day.dateLabel)}</div>`);
+        }
+        day.stops.forEach((stop, idx) => {
+          const isVisited = !!state.visitedStops[stop.id];
+          const gmapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(stop.name + ' ' + stop.address)}`;
+          const bookingBtn = stop.bookingUrl
+            ? `<a href="${stop.bookingUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg bg-[#E86F51] px-2.5 py-1 text-xs font-semibold text-white transition hover:bg-[#D45B3E]"><i data-lucide="calendar-check" class="h-3.5 w-3.5"></i>${escapeHtml(stop.bookingLabel || '線上預約')}</a>`
+            : '';
+
+          htmlParts.push(`
+            <div id="card-${stop.id}" class="rounded-2xl border ${isVisited ? 'border-emerald-200 bg-emerald-50/40' : 'border-slate-200 bg-white'} p-4 shadow-sm transition">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-start gap-3">
+                  <button type="button" data-focus-stop="${stop.id}" class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white shadow-sm" style="background-color:${day.color}" title="在地圖上聚焦">
+                    ${idx + 1}
+                  </button>
+                  <div>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-700">${escapeHtml(stop.timeSlot)}</span>
+                      <span class="rounded-md bg-teal-50 px-2 py-0.5 text-[11px] font-semibold text-[#0D5C63]">${escapeHtml(stop.category)}</span>
+                      ${stop.rating ? `<span class="text-[11px] font-semibold text-amber-600">★ ${stop.rating}</span>` : ''}
+                    </div>
+                    <h3 class="mt-1 text-sm font-bold text-slate-900 sm:text-base ${isVisited ? 'line-through text-slate-500' : ''}">${escapeHtml(stop.name)}</h3>
+                  </div>
+                </div>
+                <label class="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] font-medium text-slate-600 hover:bg-slate-50">
+                  <input type="checkbox" data-visit-stop="${stop.id}" ${isVisited ? 'checked' : ''} class="h-3.5 w-3.5 rounded border-slate-300 text-emerald-600 focus:ring-emerald-600" />
+                  <span>${isVisited ? '已造訪' : '打卡'}</span>
+                </label>
+              </div>
+
+              <p class="mt-2.5 text-xs leading-relaxed text-slate-600">${escapeHtml(stop.notes)}</p>
+
+              <div class="mt-3 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-2.5">
+                <a href="${gmapsUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100">
+                  <i data-lucide="map" class="h-3.5 w-3.5 text-[#0D5C63]"></i>Google Maps
+                </a>
+                <button type="button" data-copy="${escapeHtml(stop.address)}" data-copy-label="${escapeHtml(stop.name)}" class="copy-btn inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100">
+                  <i data-lucide="copy" class="h-3.5 w-3.5 text-slate-500"></i>複製地址
+                </button>
+                <button type="button" data-focus-stop="${stop.id}" class="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100">
+                  <i data-lucide="crosshair" class="h-3.5 w-3.5 text-slate-500"></i>看地圖位置
+                </button>
+                ${bookingBtn}
+              </div>
+            </div>
+          `);
+
+          if (stop.transitToNext) {
+            const iconName = stop.transitToNext.mode === 'WALKING' ? 'footprints' : 'car';
+            htmlParts.push(`
+              <div class="ml-6 flex items-center gap-2 border-l-2 border-dashed border-slate-300 py-1.5 pl-4 text-[11px] text-slate-500">
+                <i data-lucide="${iconName}" class="h-3.5 w-3.5 text-[#0D5C63]"></i>
+                <span class="font-semibold text-slate-700">${escapeHtml(stop.transitToNext.duration)}（${escapeHtml(stop.transitToNext.distance)}）</span>
+                <span>• ${escapeHtml(stop.transitToNext.summary)}</span>
+              </div>
+            `);
+          }
+        });
+      });
+
+      container.innerHTML = htmlParts.join('');
+      renderMap();
+      lucide.createIcons();
+    }
+
+    // ==================== TAB 2: DINING ====================
+    function renderDining() {
+      const items = getAllDiningItems();
+      const filtered = items.filter((item) => {
+        if (state.diningFilter === 'need') return item.needsBooking;
+        if (state.diningFilter === 'walkin') return !item.needsBooking;
+        if (state.diningFilter === 'pending') return item.needsBooking && state.diningStatus[item.id] !== 'booked';
+        return true;
+      });
+
+      const listEl = document.getElementById('dining-list');
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">此篩選條件下沒有項目！</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map((item) => {
+        const isBooked = state.diningStatus[item.id] === 'booked';
+        const noteVal = state.diningNotes[item.id] || '';
+        const statusBadge = !item.needsBooking
+          ? `<span class="inline-flex items-center gap-1 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">現場免預約</span>`
+          : `<button type="button" data-toggle-dining="${item.id}" class="inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold transition ${isBooked ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200' : 'bg-rose-100 text-rose-800 hover:bg-rose-200'}">
+               <i data-lucide="${isBooked ? 'check-circle-2' : 'clock'}" class="h-3.5 w-3.5"></i>
+               <span>${isBooked ? '已完成訂位' : '尚未預約（點此標記已訂）'}</span>
+             </button>`;
+
+        return `
+          <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+              <div>
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                  <span class="rounded-md bg-[#0D5C63] px-2 py-0.5 font-bold text-white">${escapeHtml(item.dayShort)}</span>
+                  <span class="font-semibold text-slate-600">${escapeHtml(item.dateStr)}・${escapeHtml(item.timeSlot)}</span>
+                  <span class="rounded-md bg-teal-50 px-2 py-0.5 font-medium text-[#0D5C63]">${escapeHtml(item.category)}</span>
+                </div>
+                <h3 class="mt-1.5 text-base font-bold text-slate-900">${escapeHtml(item.name)}</h3>
+                <p class="mt-1 text-xs leading-relaxed text-slate-600">${escapeHtml(item.notes)}</p>
+              </div>
+              <div class="flex shrink-0 flex-col items-start gap-2 sm:items-end">
+                ${statusBadge}
+                ${item.bookingUrl ? `<a href="${item.bookingUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg bg-[#E86F51] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#D45B3E]"><span>${escapeHtml(item.bookingLabel || '前往訂位')}</span><i data-lucide="external-link" class="h-3.5 w-3.5"></i></a>` : ''}
+              </div>
+            </div>
+            ${item.needsBooking ? `
+              <div class="mt-3 border-t border-slate-100 pt-2.5">
+                <input type="text" data-dining-note="${item.id}" value="${escapeHtml(noteVal)}" placeholder="記錄訂位確認編號或備註（例：已訂 18:30 3大1嬰）..." class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs text-slate-700 focus:border-[#0D5C63] focus:bg-white focus:outline-none" />
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      document.querySelectorAll('#dining-filters .filter-pill').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.filter === state.diningFilter);
+      });
+      lucide.createIcons();
+    }
+
+    // ==================== TAB 4: CHECKLIST ====================
+    function renderChecklist() {
+      const categories = [
+        { key: 'admin', title: '必辦預約與行政', icon: 'clipboard-list', badge: 'bg-teal-100 text-teal-800' },
+        { key: 'baby', title: '鳳梨（6.5m）專屬裝備', icon: 'baby', badge: 'bg-amber-100 text-amber-800' },
+        { key: 'drive', title: '證件與自駕備品', icon: 'car', badge: 'bg-sky-100 text-sky-800' }
+      ];
+
+      const total = state.checklist.length;
+      const done = state.checklist.filter((c) => c.done).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById('checklist-pct-label').textContent = `${pct}%（${done}/${total}）`;
+      document.getElementById('checklist-bar').style.width = `${pct}%`;
+
+      const groupsEl = document.getElementById('checklist-groups');
+      groupsEl.innerHTML = categories.map((cat) => {
+        const items = state.checklist.filter((c) => c.cat === cat.key);
+        const catDone = items.filter((c) => c.done).length;
+        return `
+          <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+            <div class="mb-3 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="flex h-7 w-7 items-center justify-center rounded-lg ${cat.badge}">
+                  <i data-lucide="${cat.icon}" class="h-4 w-4"></i>
+                </span>
+                <h3 class="text-sm font-bold text-slate-900">${cat.title}</h3>
+              </div>
+              <span class="text-xs font-semibold text-slate-500">${catDone}/${items.length}</span>
+            </div>
+            <div class="space-y-2">
+              ${items.map((item) => `
+                <div class="flex items-start justify-between gap-2 rounded-xl border border-slate-100 bg-slate-50/70 p-2.5">
+                  <label class="flex flex-1 cursor-pointer items-start gap-2.5 text-xs leading-relaxed ${item.done ? 'text-slate-400 line-through' : 'text-slate-700'}">
+                    <input type="checkbox" data-check-id="${item.id}" ${item.done ? 'checked' : ''} class="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 text-[#0D5C63] focus:ring-[#0D5C63]" />
+                    <span>${escapeHtml(item.text)}</span>
+                  </label>
+                  ${item.custom ? `<button type="button" data-del-check="${item.id}" class="text-slate-400 hover:text-rose-600" title="刪除"><i data-lucide="trash-2" class="h-3.5 w-3.5"></i></button>` : ''}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    // ==================== TAB 5: BUDGET ====================
+    function renderBudget() {
+      const fxInput = document.getElementById('fx-rate');
+      fxInput.value = state.fxRate;
+
+      const listEl = document.getElementById('budget-items');
+      listEl.innerHTML = state.budget.map((b) => {
+        const twd = Math.round((Number(b.jpy) || 0) * state.fxRate);
+        return `
+          <div class="flex flex-col gap-2 rounded-xl border border-slate-100 bg-slate-50/80 p-3 sm:flex-row sm:items-center sm:justify-between">
+            <div class="flex items-center gap-2">
+              <span class="rounded-md px-2 py-0.5 text-[10px] font-bold ${b.locked ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-600'}">${b.locked ? '已鎖定' : '預估'}</span>
+              <span class="text-xs font-semibold text-slate-800">${escapeHtml(b.label)}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-medium text-slate-500">¥</span>
+              <input type="number" min="0" step="500" data-budget-id="${b.id}" value="${Number(b.jpy) || 0}" class="w-28 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-right text-xs font-bold text-slate-900 focus:border-[#0D5C63] focus:outline-none" />
+              <span class="w-24 text-right text-xs font-semibold text-[#0D5C63]">NT$ ${twd.toLocaleString()}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      updateBudgetTotalsAndChart();
+    }
+
+    function updateBudgetTotalsAndChart() {
+      const totalJpy = state.budget.reduce((sum, b) => sum + (Number(b.jpy) || 0), 0);
+      const lockedJpy = state.budget.filter((b) => b.locked).reduce((sum, b) => sum + (Number(b.jpy) || 0), 0);
+      const totalTwd = Math.round(totalJpy * state.fxRate);
+      const perAdultTwd = Math.round(totalTwd / 3);
+
+      document.getElementById('budget-total-jpy').textContent = `¥${totalJpy.toLocaleString()}`;
+      document.getElementById('budget-total-twd').textContent = `約 NT$ ${totalTwd.toLocaleString()}（匯率 ${state.fxRate}）`;
+      document.getElementById('budget-locked-jpy').textContent = `¥${lockedJpy.toLocaleString()}`;
+      document.getElementById('budget-per-adult').textContent = `約 NT$ ${perAdultTwd.toLocaleString()} / 人`;
+
+      const ctx = document.getElementById('budget-chart');
+      if (!ctx) return;
+      if (budgetChart) {
+        budgetChart.destroy();
+      }
+      budgetChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: state.budget.map((b) => b.label.split('（')[0]),
+          datasets: [{
+            label: '日幣 (JPY)',
+            data: state.budget.map((b) => Number(b.jpy) || 0),
+            backgroundColor: ['#0D5C63', '#0284C7', '#14B8A6', '#E86F51', '#F59E0B', '#64748B', '#8B5CF6'],
+            borderRadius: 6
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: {
+              ticks: {
+                callback: (val) => '¥' + Number(val).toLocaleString(),
+                font: { size: 10 }
+              }
+            },
+            y: { ticks: { font: { size: 11 } } }
+          }
+        }
+      });
+    }
+
+    // ==================== TAB SWITCHING ====================
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      saveState();
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+      ['itinerary', 'dining', 'bookings', 'checklist', 'budget'].forEach((id) => {
+        const panel = document.getElementById(`panel-${id}`);
+        if (panel) panel.classList.toggle('hidden', id !== tabName);
+      });
+
+      if (tabName === 'itinerary') {
+        renderItinerary();
+        setTimeout(() => { if (map) map.invalidateSize(); }, 80);
+      } else if (tabName === 'dining') {
+        renderDining();
+      } else if (tabName === 'checklist') {
+        renderChecklist();
+      } else if (tabName === 'budget') {
+        renderBudget();
+      }
+      lucide.createIcons();
+    }
+
+    // ==================== EVENT DELEGATION ====================
+    document.addEventListener('click', (e) => {
+      const tabBtn = e.target.closest('.tab-btn');
+      if (tabBtn && tabBtn.dataset.tab) {
+        switchTab(tabBtn.dataset.tab);
+        return;
+      }
+
+      const dayBtn = e.target.closest('[data-day]');
+      if (dayBtn) {
+        state.activeDay = dayBtn.dataset.day;
+        saveState();
+        renderItinerary();
+        return;
+      }
+
+      const d2Btn = e.target.closest('[data-day2-dinner]');
+      if (d2Btn) {
+        state.day2Dinner = d2Btn.dataset.day2Dinner;
+        saveState();
+        renderItinerary();
+        updateKPIs();
+        showToast(`已切換 Day 2 晚餐為「${DAY2_DINNER_OPTIONS[state.day2Dinner].shortName}」`);
+        return;
+      }
+
+      const d4Btn = e.target.closest('[data-day4-dinner]');
+      if (d4Btn) {
+        state.day4Dinner = d4Btn.dataset.day4Dinner;
+        saveState();
+        renderItinerary();
+        updateKPIs();
+        showToast(`已切換 Day 4 晚餐為「${DAY4_DINNER_OPTIONS[state.day4Dinner].shortName}」`);
+        return;
+      }
+
+      const focusBtn = e.target.closest('[data-focus-stop]');
+      if (focusBtn) {
+        const marker = markerIndex[focusBtn.dataset.focusStop];
+        if (marker && map) {
+          map.setView(marker.getLatLng(), 14, { animate: true });
+          marker.openPopup();
+          document.getElementById('trip-map').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        return;
+      }
+
+      const copyBtn = e.target.closest('.copy-btn');
+      if (copyBtn && copyBtn.dataset.copy) {
+        copyText(copyBtn.dataset.copy, copyBtn.dataset.copyLabel || '');
+        return;
+      }
+
+      const filterBtn = e.target.closest('#dining-filters [data-filter]');
+      if (filterBtn) {
+        state.diningFilter = filterBtn.dataset.filter;
+        saveState();
+        renderDining();
+        return;
+      }
+
+      const diningToggle = e.target.closest('[data-toggle-dining]');
+      if (diningToggle) {
+        const id = diningToggle.dataset.toggleDining;
+        state.diningStatus[id] = state.diningStatus[id] === 'booked' ? 'pending' : 'booked';
+        saveState();
+        renderDining();
+        updateKPIs();
+        return;
+      }
+
+      const delCheck = e.target.closest('[data-del-check]');
+      if (delCheck) {
+        const id = delCheck.dataset.delCheck;
+        state.checklist = state.checklist.filter((c) => c.id !== id);
+        saveState();
+        renderChecklist();
+        updateKPIs();
+        return;
+      }
+    });
+
+    document.addEventListener('change', (e) => {
+      if (e.target.id === 'toggle-tomari') {
+        state.includeTomari = e.target.checked;
+        saveState();
+        renderItinerary();
+        updateKPIs();
+        showToast(state.includeTomari ? '已將「第一牧志公設市場」加入 Day 5 早上！' : '已移除 Day 5 第一牧志公設市場');
+        return;
+      }
+
+      if (e.target.dataset.visitStop) {
+        state.visitedStops[e.target.dataset.visitStop] = e.target.checked;
+        saveState();
+        renderItinerary();
+        updateKPIs();
+        return;
+      }
+
+      if (e.target.dataset.checkId) {
+        const item = state.checklist.find((c) => c.id === e.target.dataset.checkId);
+        if (item) {
+          item.done = e.target.checked;
+          saveState();
+          renderChecklist();
+          updateKPIs();
+        }
+        return;
+      }
+    });
+
+    document.addEventListener('input', (e) => {
+      if (e.target.dataset.diningNote) {
+        state.diningNotes[e.target.dataset.diningNote] = e.target.value;
+        saveState();
+        return;
+      }
+
+      if (e.target.dataset.budgetId) {
+        const item = state.budget.find((b) => b.id === e.target.dataset.budgetId);
+        if (item) {
+          item.jpy = Math.max(0, Number(e.target.value) || 0);
+          saveState();
+          const rowTwd = e.target.parentElement.querySelector('span:last-child');
+          if (rowTwd) rowTwd.textContent = `NT$ ${Math.round(item.jpy * state.fxRate).toLocaleString()}`;
+          updateBudgetTotalsAndChart();
+        }
+        return;
+      }
+
+      if (e.target.id === 'fx-rate') {
+        const val = parseFloat(e.target.value);
+        if (!isNaN(val) && val > 0) {
+          state.fxRate = val;
+          saveState();
+          renderBudget();
+          const jpyVal = parseFloat(document.getElementById('conv-jpy').value) || 0;
+          document.getElementById('conv-twd').value = Math.round(jpyVal * state.fxRate);
+        }
+        return;
+      }
+
+      if (e.target.id === 'conv-jpy') {
+        const jpyVal = parseFloat(e.target.value) || 0;
+        document.getElementById('conv-twd').value = Math.round(jpyVal * state.fxRate);
+        return;
+      }
+
+      if (e.target.id === 'conv-twd') {
+        const twdVal = parseFloat(e.target.value) || 0;
+        document.getElementById('conv-jpy').value = state.fxRate > 0 ? Math.round(twdVal / state.fxRate) : 0;
+        return;
+      }
+    });
+
+    document.getElementById('add-checklist-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('new-item-text');
+      const cat = document.getElementById('new-item-cat').value;
+      const text = input.value.trim();
+      if (!text) return;
+      state.checklist.push({ id: 'custom-' + Date.now(), cat, text, done: false, custom: true });
+      input.value = '';
+      saveState();
+      renderChecklist();
+      updateKPIs();
+      showToast('已新增至清單');
+    });
+
+    document.getElementById('btn-fit-map').addEventListener('click', () => {
+      renderMap();
+    });
+
+    // ==================== INIT ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      updateKPIs();
+      switchTab(state.activeTab || 'itinerary');
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
