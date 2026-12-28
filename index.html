@@ -250,7 +250,7 @@
 
           <div class="mt-3 space-y-1 text-xs text-slate-600">
             <p><strong>旅客名單：</strong>爸爸、媽媽、奶奶、鳳梨（鳳梨）</p>
-            <p><strong>台灣機場接送（已預約）：</strong>去程 1/12 07:45（美運白金／和泰租車）；回程 1/16 JX871 16:10。</p>
+            <p><strong>台灣機場接送（已預約・廂型車）：</strong>去程 1/12 07:45 台北出發 → 桃園機場 T1（配合 JX870）；回程 1/16 16:10 桃園機場 T1 → 返家（配合 JX871 依航班抵達時間接送）。</p>
             <p><strong>48H 報到提醒：</strong>去程 1/10 11:40、回程 1/14 15:25 開放線上報到。</p>
           </div>
         </div>
@@ -545,8 +545,8 @@
 
   <script>
     // ==================== GROUNDED DATA ====================
-    const STORAGE_KEY = 'okinawa_trip_2027_public_v8';
-    const LEGACY_STORAGE_KEYS = ['okinawa_trip_2027_public_v7', 'okinawa_trip_2027_public_v2', 'okinawa_trip_2027_state_v12', 'okinawa_trip_2027_state_v11', 'okinawa_trip_2027_state_v10', 'okinawa_trip_2027_state_v9', 'okinawa_trip_2027_state_v8', 'okinawa_trip_2027_state_v7', 'okinawa_trip_2027_state_v6', 'okinawa_trip_2027_state_v5', 'okinawa_trip_2027_state_v4', 'okinawa_trip_2027_state_v3', 'okinawa_trip_2027_state_v2', 'okinawa_trip_2027_state_v1'];
+    const STORAGE_KEY = 'okinawa_trip_2027_public_v9';
+    const LEGACY_STORAGE_KEYS = ['okinawa_trip_2027_public_v8', 'okinawa_trip_2027_public_v7', 'okinawa_trip_2027_public_v2', 'okinawa_trip_2027_state_v12', 'okinawa_trip_2027_state_v11', 'okinawa_trip_2027_state_v10', 'okinawa_trip_2027_state_v9', 'okinawa_trip_2027_state_v8', 'okinawa_trip_2027_state_v7', 'okinawa_trip_2027_state_v6', 'okinawa_trip_2027_state_v5', 'okinawa_trip_2027_state_v4', 'okinawa_trip_2027_state_v3', 'okinawa_trip_2027_state_v2', 'okinawa_trip_2027_state_v1'];
 
     const DAY2_DINNER_OPTIONS = {
       semare: {
@@ -722,6 +722,15 @@
         dateLabel: '2027/01/12（週二）• 那霸機場 → 豐崎 TOMITON → ASHIBINAA Outlet → 久茂地／國際通（宿那霸）',
         driveSummary: '純車程約 35–40 分鐘（含下班尖峰緩衝）＋步行 7 分鐘',
         stops: [
+          {
+            id: 'stop-0',
+            name: '台灣機場送機 → 桃園機場 T1（JX870 起飛）',
+            category: '台灣送機＆出境（已預約）',
+            timeSlot: '07:45 – 11:40',
+            duration: '3 hr 55 min',
+            address: '台北市出發 → 桃園國際機場第一航廈 (T1)',
+            notes: '已預約機場接送廂型車，07:45 準時出發前往桃園機場 T1（留意乘車時間，逾等候時間將酌收等待費）。約 08:40 抵達辦理託運 4 件行李與嬰兒推車，11:40 搭乘星宇 JX870 飛往那霸（14:15 抵港）。'
+          },
           {
             id: 'stop-1',
             name: '那霸機場 → COLDIO 豐崎店（取車）',
@@ -1032,6 +1041,15 @@
             lat: 26.1566,
             lng: 127.6562,
             notes: '12:15 準時離開 PARCO CITY 往南至豐崎加滿油（保留收據），13:00 前至 COLDIO 那霸空港店（豐崎 TOMITON 1F）還 Alphard，搭免費接駁車送機（末班 17:00）回那霸機場，搭 15:25 星宇 JX871 返台（16:10 抵桃園）。'
+          },
+          {
+            id: 'stop-20',
+            name: '桃園機場 T1 → 台灣機場接機返家',
+            category: '台灣接機返家（已預約）',
+            timeSlot: '16:10 – 17:30',
+            duration: '1 hr 20 min',
+            address: '桃園國際機場第一航廈 (T1) → 台北市返家',
+            notes: '星宇 JX871 16:10 抵達桃園機場 T1，領取 4 件行李與嬰兒推車後搭乘已預約之機場接送廂型車返家（依航班抵達時間接送，若有異動以簡訊通知為主）。'
           }
         ]
       }
