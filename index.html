@@ -1239,6 +1239,40 @@
       document.body.removeChild(ta);
     }
 
+    function splitTopLevelNotes(text) {
+      if (!text) return [];
+      const parts = [];
+      let buf = '';
+      let depth = 0;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        if (ch === '（' || ch === '(' || ch === '【' || ch === '[') depth++;
+        else if ((ch === '）' || ch === ')' || ch === '】' || ch === ']') && depth > 0) depth--;
+        if (depth === 0 && (ch === '。' || ch === '；' || ch === '！' || ch === '\n')) {
+          const trimmed = buf.trim();
+          if (trimmed) parts.push(trimmed);
+          buf = '';
+        } else {
+          buf += ch;
+        }
+      }
+      const tail = buf.trim();
+      if (tail) parts.push(tail);
+      return parts;
+    }
+
+    function formatStopNotesHtml(notes) {
+      const items = splitTopLevelNotes(notes);
+      if (!items.length) return '';
+      const lis = items.map((raw) => {
+        let html = escapeHtml(raw);
+        html = html.replace(/^([^：:]{2,16}：)/, '<strong class="font-semibold text-slate-900">$1</strong>');
+        html = html.replace(/(?<!\d)(\d{1,2}:\d{2}(?:[–—-]\d{1,2}:\d{2})?)(?!\d)/g, '<span class="font-semibold text-slate-900">$1</span>');
+        return `<li class="flex items-start gap-2"><span class="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#0D5C63]/65"></span><span>${html}</span></li>`;
+      }).join('');
+      return `<ul class="mt-3 space-y-1.5 rounded-xl border border-slate-100 bg-slate-50/80 px-3 py-2.5 text-[13px] leading-relaxed text-slate-700">${lis}</ul>`;
+    }
+
     function escapeHtml(str) {
       return String(str || '')
         .replace(/&/g, '&amp;')
@@ -1489,7 +1523,7 @@
                 </label>
               </div>
 
-              <p class="mt-2.5 text-xs leading-relaxed text-slate-600">${escapeHtml(stop.notes)}</p>
+              ${formatStopNotesHtml(stop.notes)}
 
               <div class="mt-3 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-2.5">
                 <a href="${gmapsUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100">
