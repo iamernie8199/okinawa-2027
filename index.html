@@ -545,8 +545,8 @@
 
   <script>
     // ==================== GROUNDED DATA ====================
-    const STORAGE_KEY = 'okinawa_trip_2027_public_v7';
-    const LEGACY_STORAGE_KEYS = ['okinawa_trip_2027_public_v2', 'okinawa_trip_2027_state_v12', 'okinawa_trip_2027_state_v11', 'okinawa_trip_2027_state_v10', 'okinawa_trip_2027_state_v9', 'okinawa_trip_2027_state_v8', 'okinawa_trip_2027_state_v7', 'okinawa_trip_2027_state_v6', 'okinawa_trip_2027_state_v5', 'okinawa_trip_2027_state_v4', 'okinawa_trip_2027_state_v3', 'okinawa_trip_2027_state_v2', 'okinawa_trip_2027_state_v1'];
+    const STORAGE_KEY = 'okinawa_trip_2027_public_v8';
+    const LEGACY_STORAGE_KEYS = ['okinawa_trip_2027_public_v7', 'okinawa_trip_2027_public_v2', 'okinawa_trip_2027_state_v12', 'okinawa_trip_2027_state_v11', 'okinawa_trip_2027_state_v10', 'okinawa_trip_2027_state_v9', 'okinawa_trip_2027_state_v8', 'okinawa_trip_2027_state_v7', 'okinawa_trip_2027_state_v6', 'okinawa_trip_2027_state_v5', 'okinawa_trip_2027_state_v4', 'okinawa_trip_2027_state_v3', 'okinawa_trip_2027_state_v2', 'okinawa_trip_2027_state_v1'];
 
     const DAY2_DINNER_OPTIONS = {
       semare: {
@@ -580,9 +580,51 @@
     };
 
     const DAY4_DINNER_OPTIONS = {
+      mikado: {
+        name: 'お食事処 みかど（Mikado 沖繩家常食堂）',
+        shortName: 'Mikado 食堂（已定案）',
+        category: '開業 50 年沖繩平價食堂（免預約）',
+        rating: 4.3,
+        reviewCount: 2500,
+        address: '1 Chome-3-18 Matsuyama, Naha, Okinawa 900-0032日本',
+        lat: 26.2179,
+        lng: 127.6793,
+        bookingUrl: '',
+        bookingLabel: '',
+        needsBooking: false,
+        notes: '每日 10:00–21:00（下午無休），離里士滿酒店步行約 4–5 分鐘！定食 ¥800–¥1,300（蒜香牛肉炒豆腐、苦瓜炒蛋、強棒飯、豬排丼），在地人超多；建議 17:30–18:00 提早去避開排隊與售完品項，店內座位偏小推車建議收折。'
+      },
+      supermarket: {
+        name: '天久琉貿樂市／San-A 超市（買生魚片＋熟食回飯店吃）',
+        shortName: '超市生魚片（回房吃）',
+        category: '超市生鮮熟食（零排隊・最輕鬆）',
+        rating: 4.0,
+        reviewCount: 1100,
+        address: '日本〒900-0005 Okinawa, Naha, Ameku, 1 Chome−2−1 りうぼう楽市店内 １階',
+        lat: 26.2307,
+        lng: 127.6895,
+        bookingUrl: '',
+        bookingLabel: '',
+        needsBooking: false,
+        notes: '逛完 Sports Depo 天久店直接同棟 1F「天久琉貿樂市（24H，無退稅）」或山田電機旁「San-A Naha Main Place（09:00–22:00，可退稅）」掃生魚片、熟食與大顆草莓帶回 Richmond 房間配啤酒吃（樓下就有 7-11 可補飲料與微波），對 6.5 個月寶寶與最後一晚打包行李最輕鬆！結帳記得拿筷子、醬油與芥末。'
+      },
+      yataimura: {
+        name: '牧志下町屋台村／國際通屋台村（夜市小攤）',
+        shortName: '牧志／國際通屋台村',
+        category: '沖繩夜市屋台小吃（免預約）',
+        rating: 4.5,
+        reviewCount: 120,
+        address: '3 Chome-2-48-4 Makishi, Naha, Okinawa 900-0013日本',
+        lat: 26.2166,
+        lng: 127.6889,
+        bookingUrl: '',
+        bookingLabel: '',
+        needsBooking: false,
+        notes: '12:00–00:00 營業！優先推薦較平價在地的「牧志下町屋台村」（稻香烤魚、唐揚雞、牛舌、明太子炒麵），也可順逛「國際通屋台村」（20 間小攤、轉角有公廁，但單價偏觀光區且座位較擠）；適合少量多樣邊逛邊吃。'
+      },
       hans: {
         name: "JUMBO STEAK HAN'S 久茂地本店 ANNEX（1F）",
-        shortName: "HAN'S 久茂地 1F（已定案）",
+        shortName: "HAN'S 牛排（備案）",
         category: '沖繩人氣美式牛排（晚餐）',
         rating: 4.6,
         reviewCount: 254,
@@ -910,7 +952,7 @@
         id: 'day-4',
         dayNumber: 4,
         color: '#D97706',
-        title: 'Day 4：萬座毛、美國村、Sports Depo＆山田電機＋A LONG VACATION. 鬆餅／牛排',
+        title: 'Day 4：萬座毛、美國村、Sports Depo＆山田電機＋Mikado 食堂（備選：超市生魚片／屋台村）',
         dateLabel: '2027/01/15（週五）• 瀨底島 → 恩納 → 北谷 → 天久新都心 → 那霸久茂地（宿那霸）',
         driveSummary: '純車程約 2 小時 12 分｜過路費約 ¥1,020',
         stops: [
@@ -944,12 +986,12 @@
             needsBooking: false,
             transitToNext: { mode: 'DRIVING', duration: '30 min', distance: '19.5 km', summary: '南下約 30 分鐘前往那霸天久新都心' }
           },
-          { id: 'stop-15b', name: 'Sports Depo 天久店＆山田電機那霸本店（老婆版 2.5 hr 採買）', category: '試鞋（On/HOKA）＋瑪利歐玩具＋一次辦退稅', timeSlot: '14:00 – 16:30', duration: '2 hr 30 min', rating: 4.1, reviewCount: 2800, address: '1 Chome-2-1 Ameku, Naha, Okinawa 900-0005日本', lat: 26.2306759, lng: 127.6894606, notes: '13:30 從美國村南下約 30 分鐘抵達天久（免費停車）。【① Sports Depo 天久店】天久 1-2-1・3.9★（1.6K 則）・每日 10:00–21:00，試 On／HOKA／ASICS 跑鞋（提醒：退稅收 2% 手續費，結帳當場確認折價券有無套用）。【② 山田電機 Tecc Land 那霸本店】おもろまち 2-5-33（開車約 3–6 分鐘／800m）・4.2★（1.2K 則）・每日 10:00–21:00，2F 玩具區（瑪利歐／麵包超人）＋免稅家電一次買齊辦退稅。', isDining: false, needsBooking: false, transitToNext: { mode: 'DRIVING', duration: '8 min', distance: '2.1 km', summary: '沿國道 58 號南下回里士滿酒店那霸久茂地' } }, { id: 'stop-16', name: '里士滿酒店入住休息＆先買琉球牛奶麻糬（＋A LONG VACATION. 鬆餅）', category: '飯店休息／先買牛奶麻糬（保 Day 5 PARCO CITY）', timeSlot: '16:30 – 18:15', duration: '1 hr 45 min', rating: 4.6, reviewCount: 989, address: '日本〒900-0015 Okinawa, Naha, Kumoji, 3 Chome−29−52 Southwest Grand Hotel 1F', lat: 26.2151, lng: 127.6815, notes: '放棄瀨長島（免排隊不趕場），16:30 先回里士滿酒店那霸久茂地停車休息（機械立體停車塔 64 格中僅 20 格限高 2.0m、先到先停不可預約，Alphard 車高 1,935mm 早到較易搶位，滿位改停周邊平面投幣；原訂單填 18:00 check-in，早到可現場詢問提前進房）。【方案 B 必做】趁 18:30 打烊前步行約 13 分鐘先去松尾 2-10-1 買「琉球牛奶麻糬」（4.5★ 89 則，每日 11:00–18:30），幫 Day 5 省出逛 PARCO CITY 的時間！「A LONG VACATION.」舒芙蕾鬆餅（久茂地 3-29-52 Southwest Grand Hotel 1F・4.6★ 989 則・週五～日開至 24:00）建議改當牛排餐後宵夜（20:15 散步 3 分鐘去吃）或 Day 1 晚餐後吃，避免跟 18:30 牛排撞胃。', isDining: true, needsBooking: false, transitToNext: { mode: 'WALKING', duration: '4 min', distance: '0.3 km', summary: '步行前往久茂地本店 ANNEX 吃牛排晚餐' } },
+          { id: 'stop-15b', name: 'Sports Depo 天久店＆山田電機那霸本店（老婆版 2.5 hr 採買）', category: '試鞋（On/HOKA）＋瑪利歐玩具＋一次辦退稅', timeSlot: '14:00 – 16:30', duration: '2 hr 30 min', rating: 4.1, reviewCount: 2800, address: '1 Chome-2-1 Ameku, Naha, Okinawa 900-0005日本', lat: 26.2306759, lng: 127.6894606, notes: '13:30 從美國村南下約 30 分鐘抵達天久（免費停車）。【① Sports Depo 天久店】天久 1-2-1・3.9★（1.6K 則）・每日 10:00–21:00，試 On／HOKA／ASICS 跑鞋（提醒：退稅收 2% 手續費，結帳當場確認折價券有無套用）。【② 山田電機 Tecc Land 那霸本店】おもろまち 2-5-33（開車約 3–6 分鐘／800m）・4.2★（1.2K 則）・每日 10:00–21:00，2F 玩具區（瑪利歐／麵包超人）＋免稅家電一次買齊辦退稅。', isDining: false, needsBooking: false, transitToNext: { mode: 'DRIVING', duration: '8 min', distance: '2.1 km', summary: '沿國道 58 號南下回里士滿酒店那霸久茂地' } }, { id: 'stop-16', name: '里士滿酒店入住休息＆先買琉球牛奶麻糬（＋A LONG VACATION. 鬆餅）', category: '飯店休息／先買牛奶麻糬（保 Day 5 PARCO CITY）', timeSlot: '16:30 – 18:15', duration: '1 hr 45 min', rating: 4.6, reviewCount: 989, address: '日本〒900-0015 Okinawa, Naha, Kumoji, 3 Chome−29−52 Southwest Grand Hotel 1F', lat: 26.2151, lng: 127.6815, notes: '放棄瀨長島（免排隊不趕場），16:30 先回里士滿酒店那霸久茂地停車休息（機械立體停車塔 64 格中僅 20 格限高 2.0m、先到先停不可預約，Alphard 車高 1,935mm 早到較易搶位，滿位改停周邊平面投幣；原訂單填 18:00 check-in，早到可現場詢問提前進房）。【方案 B 必做】趁 18:30 打烊前步行約 13 分鐘先去松尾 2-10-1 買「琉球牛奶麻糬」（4.5★ 89 則，每日 11:00–18:30），幫 Day 5 省出逛 PARCO CITY 的時間！「A LONG VACATION.」舒芙蕾鬆餅（久茂地 3-29-52 Southwest Grand Hotel 1F・4.6★ 989 則・週五～日開至 24:00）可依晚餐吃 Mikado／超市生魚片／屋台村的飽度，彈性安排當 17:00 下午茶或餐後宵夜（週五開至 24:00）。', isDining: true, needsBooking: false, transitToNext: { mode: 'WALKING', duration: '5 min', distance: '0.4 km', summary: '從里士滿酒店步行前往松山 Mikado 食堂（或改超市回房吃／散步去屋台村）' } },
           {
             id: 'stop-17',
             dynamicKey: 'day4Dinner',
-            timeSlot: '18:30 – 20:15',
-            duration: '1 hr 45 min',
+            timeSlot: '18:00 – 19:30',
+            duration: '1 hr 30 min',
             isDining: true
           }
         ]
@@ -1001,7 +1043,7 @@
       { id: 'c1', cat: 'admin', text: '預訂那霸市區飯店 2 晚（1/12 STRATA ¥22,320 ＋ 1/15 Richmond ¥28,881，已全部確認）', done: true },
       { id: 'c1b', cat: 'admin', text: '那霸兩間飯店嬰兒用品皆已確認（STRATA 5 項全備齊 ✅／Richmond 嬰兒床＋尿布桶 ✅，無奶瓶消毒請自備）', done: true },
       { id: 'c2', cat: 'admin', text: '12/28 19:00 致電美運（0800-511-811）確認瀨底希爾頓床圍改嬰兒床、澡盆、尿布桶與 Room 2 金卡（（待補掛））', done: false },
-      { id: 'c3', cat: 'admin', text: "完成 5 間餐廳預約（島豚屋、希爾頓晚餐、本部牧場、宝鮨、HAN'S 久茂地 ANNEX）", done: false },
+      { id: 'c3', cat: 'admin', text: "完成 4 間餐廳預約（島豚屋 19:00、希爾頓晚餐、本部牧場、宝鮨；Day 4 改免預約 Mikado 食堂）", done: false },
       { id: 'c4', cat: 'admin', text: '已取消瀨長島行程，改為 Day 4 天久購物＋久茂地 A LONG VACATION. 鬆餅（可刪除 1/1 22:55 幸福鬆餅搶位提醒）', done: true },
       { id: 'c5', cat: 'admin', text: '填寫 Visit Japan Web（4 人份入境與海關 QR Code 截圖）', done: false },
       { id: 'c6', cat: 'admin', text: '去程 1/10 11:40 & 回程 1/14 15:25 星宇航空 48H 線上報到', done: false },
@@ -1033,7 +1075,7 @@
         activeDay: 'day-1',
         includeTomari: false,
         day2Dinner: 'semare',
-        day4Dinner: 'hans',
+        day4Dinner: 'mikado',
         visitedStops: {},
         diningStatus: {},
         diningNotes: {},
@@ -1063,7 +1105,7 @@
               diningStatus: legacy.diningStatus || {},
               diningNotes: legacy.diningNotes || {},
               day2Dinner: legacy.day2Dinner || 'semare',
-              day4Dinner: legacy.day4Dinner || 'hans',
+              day4Dinner: 'mikado',
               fxRate: legacy.fxRate || 0.21,
               includeTomari: !!legacy.includeTomari
             };
@@ -1147,7 +1189,7 @@
             return { ...stop, ...opt };
           }
           if (stop.dynamicKey === 'day4Dinner') {
-            const opt = DAY4_DINNER_OPTIONS[state.day4Dinner] || DAY4_DINNER_OPTIONS.hans;
+            const opt = DAY4_DINNER_OPTIONS[state.day4Dinner] || DAY4_DINNER_OPTIONS.mikado;
             return { ...stop, ...opt };
           }
           return { ...stop };
