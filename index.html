@@ -802,7 +802,11 @@
             address: '1-188 Toyosaki, Tomigusuku, Okinawa 901-0225日本',
             lat: 26.1590569,
             lng: 127.6575776,
-            notes: '就在 COLDIO 豐崎店隔壁！10:00–20:00 營業，免費大型平面停車場好停 Alphard、全區平緩好推車；逾百家國際與日系品牌（COACH、BEAMS、GAP、The North Face、NB、adidas 等），多數可直接退稅或至 2F 統一退稅。',
+            notes: '就在 COLDIO 豐崎店隔壁！10:00–20:00 營業，免費大型平面停車場好停 Alphard、全區平緩好推車；【優惠券】先至 1F 服務中心出示樂吃購電子券（至 2027/02/06）、實體 JCB 卡（至 2027/07/31）或護照領取優惠券組，2F 札幌藥妝另有滿 ¥5,000 95 折券（館內免費 Wi-Fi 目前暫停，請先截圖備用）；【退稅新制】2026/11/01 起改為離境後退款（不再走 2F 舊集中退稅櫃台），結帳先付含稅價並登記護照，出境當天於那霸機場托運行李前完成海關確認後退稅。',
+            links: [
+              { label: '樂吃購優惠券', url: 'https://okinawa.letsgojp.com/coupon/10240/' },
+              { label: 'JCB 優惠券', url: 'https://www.specialoffers.jcb/zh-tw/campaign/detail/ashibinaa/12178/' }
+            ],
             transitToNext: { mode: 'DRIVING', duration: '30–35 min', distance: '9.6 km', summary: '經那覇西道路／國道 58 號前往那霸市區飯店' }
           },
           {
@@ -1604,6 +1608,7 @@
                 <a href="${gmapsUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100">
                   <i data-lucide="map" class="h-3.5 w-3.5 text-[#0D5C63]"></i>Google Maps
                 </a>
+                ${(stop.links || []).map((lk) => `<a href="${escapeHtml(lk.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-800 hover:bg-amber-100"><i data-lucide="ticket" class="h-3.5 w-3.5 text-amber-600"></i>${escapeHtml(lk.label)}</a>`).join('')}
                 <button type="button" data-copy="${escapeHtml(stop.address)}" data-copy-label="${escapeHtml(stop.name)}" class="copy-btn inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100">
                   <i data-lucide="copy" class="h-3.5 w-3.5 text-slate-500"></i>複製地址
                 </button>
