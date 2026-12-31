@@ -6,9 +6,9 @@
   <meta name="description" content="2027 年 1 月沖繩 5 天 4 夜親子自駕行程總覽：每日路線地圖、Alphard 停車避雷、餐廳預約、行前清單與日圓預算試算。" />
   <meta name="theme-color" content="#0D5C63" />
   <meta property="og:title" content="2027 沖繩 5 天 4 夜親子自駕全攻略" />
-  <meta property="og:description" content="2027 年 1 月沖繩 5 天 4 夜親子自駕行程總覽：每日路線地圖、Alphard 停車避雷、餐廳預約、行前清單與日圓預算試算。" />
+  <meta property="og:description" content="每日行程地圖、Alphard 2.1t 停車備案、餐廳總表、行前親子清單與匯率預算試算。" />
   <meta property="og:type" content="website" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='50' font-size='48'%3E%F0%9F%8C%B4%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230D5C63'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='36'%3E%F0%9F%8C%B4%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" />
@@ -63,13 +63,13 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
-  body {
+    body {
       padding-bottom: calc(3.5rem + env(safe-area-inset-bottom, 0px));
     }
     @media print {
-      body { background: #FFFFFF !important; }
       header nav, .copy-btn, #trip-map, .no-print { display: none !important; }
-      [role="tabpanel"].hidden { display: block !important; break-before: page; page-break-before: always; }
+      body { background: #FFFFFF !important; padding-bottom: 0 !important; }
+      section.hidden { display: block !important; page-break-before: always; }
     }
   </style>
 </head>
@@ -158,24 +158,24 @@
       </div>
 
       <!-- Main Navigation Bar -->
-      <nav class="mt-4 flex gap-1.5 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="主要功能選單">
-        <button type="button" role="tab" aria-controls="panel-itinerary" aria-selected="true" data-tab="itinerary" class="tab-btn active flex shrink-0 items-center gap-1.5 rounded-xl bg-white/10 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-white/20 sm:text-sm">
+      <nav role="tablist" class="mt-4 flex gap-1.5 overflow-x-auto no-scrollbar pb-1" aria-label="主要功能選單">
+        <button type="button" data-tab="itinerary" role="tab" aria-controls="panel-itinerary" aria-selected="true" class="tab-btn active flex shrink-0 items-center gap-1.5 rounded-xl bg-white/10 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-white/20 sm:text-sm">
           <i data-lucide="map-pin" class="h-4 w-4"></i>
           <span>每日行程＆地圖</span>
         </button>
-        <button type="button" role="tab" aria-controls="panel-dining" aria-selected="false" data-tab="dining" class="tab-btn flex shrink-0 items-center gap-1.5 rounded-xl bg-white/10 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-white/20 sm:text-sm">
+        <button type="button" data-tab="dining" role="tab" aria-controls="panel-dining" aria-selected="false" class="tab-btn flex shrink-0 items-center gap-1.5 rounded-xl bg-white/10 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-white/20 sm:text-sm">
           <i data-lucide="utensils" class="h-4 w-4"></i>
           <span>餐廳預約總表</span>
         </button>
-        <button type="button" role="tab" aria-controls="panel-bookings" aria-selected="false" data-tab="bookings" class="tab-btn flex shrink-0 items-center gap-1.5 rounded-xl bg-white/10 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-white/20 sm:text-sm">
+        <button type="button" data-tab="bookings" role="tab" aria-controls="panel-bookings" aria-selected="false" class="tab-btn flex shrink-0 items-center gap-1.5 rounded-xl bg-white/10 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-white/20 sm:text-sm">
           <i data-lucide="ticket" class="h-4 w-4"></i>
           <span>機票・租車・住宿</span>
         </button>
-        <button type="button" role="tab" aria-controls="panel-checklist" aria-selected="false" data-tab="checklist" class="tab-btn flex shrink-0 items-center gap-1.5 rounded-xl bg-white/10 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-white/20 sm:text-sm">
+        <button type="button" data-tab="checklist" role="tab" aria-controls="panel-checklist" aria-selected="false" class="tab-btn flex shrink-0 items-center gap-1.5 rounded-xl bg-white/10 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-white/20 sm:text-sm">
           <i data-lucide="check-square" class="h-4 w-4"></i>
           <span>行前與親子清單</span>
         </button>
-        <button type="button" role="tab" aria-controls="panel-budget" aria-selected="false" data-tab="budget" class="tab-btn flex shrink-0 items-center gap-1.5 rounded-xl bg-white/10 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-white/20 sm:text-sm">
+        <button type="button" data-tab="budget" role="tab" aria-controls="panel-budget" aria-selected="false" class="tab-btn flex shrink-0 items-center gap-1.5 rounded-xl bg-white/10 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-white/20 sm:text-sm">
           <i data-lucide="wallet" class="h-4 w-4"></i>
           <span>預算與匯率試算</span>
         </button>
@@ -301,7 +301,7 @@
                 <span class="text-slate-500">COSMILE 會員：</span>
                 <code class="rounded bg-white px-1.5 py-0.5 font-mono font-semibold text-slate-800">（會員已綁定）</code>
               </div>
-            </div>
+</div>
           </div>
 
           <div class="mt-3 space-y-1 text-xs text-slate-600">
@@ -414,7 +414,7 @@
             <p class="rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-emerald-900"><strong>✅ 早餐禮遇（12/25 美運確認）：</strong>Room 1 金卡（<code class="font-mono">（金卡已掛載）</code>）已登錄；飯店特別加碼<strong>同房所有入住旅客皆享免費早餐</strong>，且<strong>可與 AMEX THC 禮遇合併使用</strong>。</p>
             <p><strong>餐飲抵用金：</strong>每房 US$100（兩房共 <strong>US$200</strong>，不含酒水／SPA 產品／稅費），Day 2 晚餐務必請餐廳將帳單<strong>拆掛兩間房</strong>。</p>
             <p><strong>✅ 嬰兒用品（飯店已確認）：</strong>奶瓶消毒器、床圍護欄、嬰兒備品。</p>
-            <p class="text-amber-800"><strong>待辦動作：</strong>太太希爾頓金卡核准後，聯繫美運客服補掛 Room 2 金卡。</p>
+            <p class="text-amber-800"><strong>待辦動作：</strong>太太希爾頓金卡核准後，太太希爾頓金卡核准後，聯繫美運客服補掛 Room 2 金卡。</p>
           </div>
         </div>
 
@@ -884,7 +884,7 @@
             address: '314 Kouri, Nakijin, Kunigami District, Okinawa 905-0406日本',
             lat: 26.6968294,
             lng: 128.0197784,
-            notes: '出發前若有空，可先順路外帶國際通巷弄「HUU\'S COFFEE」（08:00 開門，牧志 2-5-23，阿古豬排三明治＋拿鐵，影片 T0，建議從久茂地步行或外帶）。09:15 從那霸退房走沖繩自動車道北上（約 1 小時 30 分 / 83.7 km，未含 ETC 卡走綠色「一般」車道付現或刷卡，過路費 ¥1,460），11:00 開門第一批吃蒜香蝦蝦飯免排隊，二樓看海景；時間充裕可順逛古宇利大橋。｜肥波影片免排隊備案：「RICE BOWL FACTORY」（海灘旁步行 30 秒，全去殼蒜香蝦 ¥1,880＋影片更推的生鮪魚 Poke 丼 ¥1,880，風味與蝦蝦飯相近；帶 6.5 個月寶寶與媽媽不想剝殼或遇到大排隊可直接轉去這家，地圖：https://maps.app.goo.gl/kyS6PgqJopdSw2jV9 ）。',
+            notes: '出發前若有空，可先順路外帶國際通巷弄「HUU\'S COFFEE」（08:00 開門，牧志 2-5-23，阿古豬排三明治＋拿鐵，影片 T0，建議從久茂地步行或外帶）。09:15 從那霸退房走沖繩自動車道北上（約 1 小時 30 分 / 83.7 km，未含 ETC 卡走綠色「一般」車道付現或刷卡，過路費 ¥1,460），11:00 開門第一批吃蒜香蝦蝦飯免排隊，二樓看海景；時間充裕可順逛古宇利大橋。｜肥波影片免排隊備案：「RICE BOWL FACTORY」（海灘旁步行 30 秒，全去殼蒜香蝦 ¥1,880＋影片更推的生鮪魚 Poke 丼 ¥1,880，風味與蝦蝦飯相近；帶 6.5 個月寶寶與媽媽不想剝殼或遇到大排隊可直接轉去這家，地圖：https://maps.app.goo.gl/kyS6PgqJopdSw2jV9 ）',
             isDining: true,
             needsBooking: false,
             transitToNext: { mode: 'DRIVING', duration: '13 min', distance: '9.3 km', summary: '經縣道 247 號前往今歸仁村（僅多繞 4 分鐘超順路）' }
@@ -1373,10 +1373,45 @@
       return `<div class="mt-3 rounded-xl border border-slate-100 bg-slate-50/80 px-3 py-2.5 text-[13px] leading-6 text-slate-700"><ul class="space-y-1.5">${visibleLis}</ul>${moreBlock}</div>`;
     }
 
+    const STOP_IMAGES = {
+      "stop-tomari": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Naha_City_First_Makishi_Public_Market_new_building.JPG/960px-Naha_City_First_Makishi_Public_Market_new_building.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "stop-0": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/202609_A_STARLUX_Airbus_airliner_and_an_EVA_Air_Boeing.jpg/960px-202609_A_STARLUX_Airbus_airliner_and_an_EVA_Air_Boeing.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "stop-1": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/2023_Toyota_Alphard_Hybrid_%28AH40%29_1.jpg/960px-2023_Toyota_Alphard_Hybrid_%28AH40%29_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "stop-1b": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Okinawa_Outlet_Mall_Ashibinaa06n4592.jpg/960px-Okinawa_Outlet_Mall_Ashibinaa06n4592.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "stop-2": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/JP_%E6%B2%96%E7%B9%A9_Okinawa_%E9%82%A3%E9%9C%B8%E5%B8%82_Naha_City_%E5%9C%8B%E9%9A%9B%E9%80%9A_Kokusai-dori_n_%E5%AE%89%E9%87%8C_Asato_Monorail_Line_February_2026_N13P_01.jpg/960px-JP_%E6%B2%96%E7%B9%A9_Okinawa_%E9%82%A3%E9%9C%B8%E5%B8%82_Naha_City_%E5%9C%8B%E9%9A%9B%E9%80%9A_Kokusai-dori_n_%E5%AE%89%E9%87%8C_Asato_Monorail_Line_February_2026_N13P_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "stop-3": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Pork-cutlet.jpg/960px-Pork-cutlet.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "stop-d2-start": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/JP_%E6%B2%96%E7%B9%A9_Okinawa_%E9%82%A3%E9%9C%B8%E5%B8%82_Naha_City_%E5%9C%8B%E9%9A%9B%E9%80%9A_Kokusai-dori_n_%E5%AE%89%E9%87%8C_Asato_Monorail_Line_February_2026_N13P_01.jpg/960px-JP_%E6%B2%96%E7%B9%A9_Okinawa_%E9%82%A3%E9%9C%B8%E5%B8%82_Naha_City_%E5%9C%8B%E9%9A%9B%E9%80%9A_Kokusai-dori_n_%E5%AE%89%E9%87%8C_Asato_Monorail_Line_February_2026_N13P_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "stop-4": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Nago_Okinawa_Kouri-Bridge-01.jpg/960px-Nago_Okinawa_Kouri-Bridge-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "stop-sinmay": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Iced_caffe_latte_in_a_glass_with_a_black_straw.jpg/960px-Iced_caffe_latte_in_a_glass_with_a_black_straw.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "stop-5": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Sakura_at_Mount_Yae_202301_04.jpg/960px-Sakura_at_Mount_Yae_202301_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "stop-8": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Okinawa_Aquarium.jpg/960px-Okinawa_Aquarium.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "stop-11": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/AEON_Nago_Shopping_Center.JPG/960px-AEON_Nago_Shopping_Center.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "stop-13": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Onna_Okinawa_Japan_Cape-Manzamo-01.jpg/960px-Onna_Okinawa_Japan_Cape-Manzamo-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "stop-14": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Mihama_AV_D_Japan.jpg/960px-Mihama_AV_D_Japan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "stop-14b": "https://twobunnytravel.tw/wp-content/uploads/2025/08/2025-0819-pokemon-center-okinawa.jpg",
+      "stop-15b": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/AEON_Mall_Okinawa_Rycom_01.JPG/960px-AEON_Mall_Okinawa_Rycom_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "stop-16": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/JP_%E6%B2%96%E7%B9%A9_Okinawa_%E9%82%A3%E9%9C%B8%E5%B8%82_Naha_City_%E5%9C%8B%E9%9A%9B%E9%80%9A_Kokusai-dori_n_%E5%AE%89%E9%87%8C_Asato_Monorail_Line_February_2026_N13P_01.jpg/960px-JP_%E6%B2%96%E7%B9%A9_Okinawa_%E9%82%A3%E9%9C%B8%E5%B8%82_Naha_City_%E5%9C%8B%E9%9A%9B%E9%80%9A_Kokusai-dori_n_%E5%AE%89%E9%87%8C_Asato_Monorail_Line_February_2026_N13P_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "stop-d5-start": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/JP_%E6%B2%96%E7%B9%A9_Okinawa_%E9%82%A3%E9%9C%B8%E5%B8%82_Naha_City_%E5%9C%8B%E9%9A%9B%E9%80%9A_Kokusai-dori_n_%E5%AE%89%E9%87%8C_Asato_Monorail_Line_February_2026_N13P_01.jpg/960px-JP_%E6%B2%96%E7%B9%A9_Okinawa_%E9%82%A3%E9%9C%B8%E5%B8%82_Naha_City_%E5%9C%8B%E9%9A%9B%E9%80%9A_Kokusai-dori_n_%E5%AE%89%E9%87%8C_Asato_Monorail_Line_February_2026_N13P_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "stop-18": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/SAN-A_URASOE_WEST_COAST_PARCO_CITY.jpg/960px-SAN-A_URASOE_WEST_COAST_PARCO_CITY.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "stop-19": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/140902_Naha_Airport_Naha_Okinawa_pref_Japan01bs50.jpg/960px-140902_Naha_Airport_Naha_Okinawa_pref_Japan01bs50.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "stop-20": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/202609_A_STARLUX_Airbus_airliner_and_an_EVA_Air_Boeing.jpg/960px-202609_A_STARLUX_Airbus_airliner_and_an_EVA_Air_Boeing.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "stop-9": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Bise_Fukugi_Tree_Road_01.JPG/960px-Bise_Fukugi_Tree_Road_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "stop-10": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Kamenoko_beef_cut_on_a_yakiniku_grill_in_Shinjuku%2C_Tokyo.jpg/960px-Kamenoko_beef_cut_on_a_yakiniku_grill_in_Shinjuku%2C_Tokyo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "stop-12": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Aichi_Iwakura_Hamasushi_s20250224_163035.jpg/960px-Aichi_Iwakura_Hamasushi_s20250224_163035.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "stop-17b": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Hanayori_Kiyoe_Tori_Matcha_Croquette.jpg/960px-Hanayori_Kiyoe_Tori_Matcha_Croquette.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "stop-6": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Nago_Okinawa_Kouri-Bridge-01.jpg/960px-Nago_Okinawa_Kouri-Bridge-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "stop-d3-start": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Nago_Okinawa_Kouri-Bridge-01.jpg/960px-Nago_Okinawa_Kouri-Bridge-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "stop-d4-start": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Nago_Okinawa_Kouri-Bridge-01.jpg/960px-Nago_Okinawa_Kouri-Bridge-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+};
+
     function buildGmapsUrl(stop) {
-      const cleanName = String(stop.name || '').replace(/【[^】]*】/g, '').replace(/（[^）]*）/g, '').replace(/\([^)]*\)/g, '').trim();
+      const cleanName = (stop.mapsQuery || stop.name || '')
+        .replace(/【[^】]*】/g, '')
+        .replace(/（[^）]*）/g, '')
+        .replace(/\([^)]*\)/g, '')
+        .trim();
       const query = [cleanName, stop.address || ''].filter(Boolean).join(' ').trim();
-      return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query);
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
     }
 
     function escapeHtml(str) {
@@ -1489,6 +1524,7 @@
           const gmapsUrl = buildGmapsUrl(stop);
           marker.bindPopup(`
             <div style="min-width:190px;max-width:240px;">
+              ${STOP_IMAGES[stop.id] ? `<img src="${STOP_IMAGES[stop.id]}" alt="${escapeHtml(stop.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" style="width:100%;height:96px;object-fit:cover;border-radius:8px;margin-bottom:6px;background:#F1F5F9;" />` : ''}
               <div style="font-size:11px;font-weight:700;color:${day.color};">Day ${day.dayNumber}・${escapeHtml(stop.timeSlot)}</div>
               <div style="font-size:13px;font-weight:700;color:#0F172A;margin-top:2px;">${escapeHtml(stop.name)}</div>
               <div style="font-size:11px;color:#64748B;margin-top:2px;">${escapeHtml(stop.category)}</div>
@@ -1608,7 +1644,8 @@
             : '';
 
           htmlParts.push(`
-            <div id="card-${stop.id}" class="rounded-2xl border ${isVisited ? 'border-emerald-200 bg-emerald-50/40' : 'border-slate-200 bg-white'} p-4 shadow-sm transition">
+            <div id="card-${stop.id}" class="overflow-hidden rounded-2xl border ${isVisited ? 'border-emerald-200 bg-emerald-50/40' : 'border-slate-200 bg-white'} p-4 shadow-sm transition">
+              ${STOP_IMAGES[stop.id] ? `<div class="-mx-4 -mt-4 mb-3 h-40 overflow-hidden bg-slate-100 sm:h-48"><img src="${STOP_IMAGES[stop.id]}" alt="${escapeHtml(stop.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" class="h-full w-full object-cover transition duration-300 hover:scale-105" /></div>` : ''}
               <div class="flex items-start justify-between gap-3">
                 <div class="flex items-start gap-3">
                   <button type="button" data-focus-stop="${stop.id}" class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white shadow-sm" style="background-color:${day.color}" title="在地圖上聚焦">
@@ -1849,8 +1886,9 @@
       saveState();
 
       document.querySelectorAll('.tab-btn').forEach((btn) => {
-        btn.classList.toggle('active', btn.dataset.tab === tabName);
-        btn.setAttribute('aria-selected', btn.dataset.tab === tabName ? 'true' : 'false');
+        const isActive = btn.dataset.tab === tabName;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
       });
       ['itinerary', 'dining', 'bookings', 'checklist', 'budget'].forEach((id) => {
         const panel = document.getElementById(`panel-${id}`);
