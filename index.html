@@ -2,7 +2,16 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="2027 年 1 月沖繩 5 天 4 夜親子自駕行程總覽：每日路線地圖、Alphard 停車避雷、餐廳預約、行前清單與日圓預算試算。" />
+  <meta name="theme-color" content="#0D5C63" />
+  <meta property="og:title" content="2027 沖繩 5 天 4 夜親子自駕全攻略" />
+  <meta property="og:description" content="2027 年 1 月沖繩 5 天 4 夜親子自駕行程總覽：每日路線地圖、Alphard 停車避雷、餐廳預約、行前清單與日圓預算試算。" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='50' font-size='48'%3E%F0%9F%8C%B4%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" />
   <title>2027 沖繩 5 天 4 夜親子自駕全攻略</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -10,7 +19,6 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap');
     body {
       font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: #F4F7F9;
@@ -54,6 +62,14 @@
     .no-scrollbar {
       -ms-overflow-style: none;
       scrollbar-width: none;
+    }
+  body {
+      padding-bottom: calc(3.5rem + env(safe-area-inset-bottom, 0px));
+    }
+    @media print {
+      body { background: #FFFFFF !important; }
+      header nav, .copy-btn, #trip-map, .no-print { display: none !important; }
+      [role="tabpanel"].hidden { display: block !important; break-before: page; page-break-before: always; }
     }
   </style>
 </head>
@@ -142,24 +158,24 @@
       </div>
 
       <!-- Main Navigation Bar -->
-      <nav class="mt-4 flex gap-1.5 overflow-x-auto no-scrollbar pb-1" aria-label="主要功能選單">
-        <button type="button" data-tab="itinerary" class="tab-btn active flex shrink-0 items-center gap-1.5 rounded-xl bg-white/10 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-white/20 sm:text-sm">
+      <nav class="mt-4 flex gap-1.5 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="主要功能選單">
+        <button type="button" role="tab" aria-controls="panel-itinerary" aria-selected="true" data-tab="itinerary" class="tab-btn active flex shrink-0 items-center gap-1.5 rounded-xl bg-white/10 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-white/20 sm:text-sm">
           <i data-lucide="map-pin" class="h-4 w-4"></i>
           <span>每日行程＆地圖</span>
         </button>
-        <button type="button" data-tab="dining" class="tab-btn flex shrink-0 items-center gap-1.5 rounded-xl bg-white/10 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-white/20 sm:text-sm">
+        <button type="button" role="tab" aria-controls="panel-dining" aria-selected="false" data-tab="dining" class="tab-btn flex shrink-0 items-center gap-1.5 rounded-xl bg-white/10 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-white/20 sm:text-sm">
           <i data-lucide="utensils" class="h-4 w-4"></i>
           <span>餐廳預約總表</span>
         </button>
-        <button type="button" data-tab="bookings" class="tab-btn flex shrink-0 items-center gap-1.5 rounded-xl bg-white/10 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-white/20 sm:text-sm">
+        <button type="button" role="tab" aria-controls="panel-bookings" aria-selected="false" data-tab="bookings" class="tab-btn flex shrink-0 items-center gap-1.5 rounded-xl bg-white/10 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-white/20 sm:text-sm">
           <i data-lucide="ticket" class="h-4 w-4"></i>
           <span>機票・租車・住宿</span>
         </button>
-        <button type="button" data-tab="checklist" class="tab-btn flex shrink-0 items-center gap-1.5 rounded-xl bg-white/10 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-white/20 sm:text-sm">
+        <button type="button" role="tab" aria-controls="panel-checklist" aria-selected="false" data-tab="checklist" class="tab-btn flex shrink-0 items-center gap-1.5 rounded-xl bg-white/10 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-white/20 sm:text-sm">
           <i data-lucide="check-square" class="h-4 w-4"></i>
           <span>行前與親子清單</span>
         </button>
-        <button type="button" data-tab="budget" class="tab-btn flex shrink-0 items-center gap-1.5 rounded-xl bg-white/10 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-white/20 sm:text-sm">
+        <button type="button" role="tab" aria-controls="panel-budget" aria-selected="false" data-tab="budget" class="tab-btn flex shrink-0 items-center gap-1.5 rounded-xl bg-white/10 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-white/20 sm:text-sm">
           <i data-lucide="wallet" class="h-4 w-4"></i>
           <span>預算與匯率試算</span>
         </button>
@@ -170,7 +186,7 @@
   <main class="mx-auto max-w-6xl px-4 pt-5 sm:px-6">
 
     <!-- ==================== TAB 1: ITINERARY & MAP ==================== -->
-    <section id="panel-itinerary" class="space-y-4">
+    <section id="panel-itinerary" role="tabpanel" class="space-y-4">
       <!-- Day Selector + Quick Feature Toggles -->
       <div class="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm">
         <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
@@ -213,7 +229,7 @@
     </section>
 
     <!-- ==================== TAB 2: DINING & RESERVATIONS ==================== -->
-    <section id="panel-dining" class="hidden space-y-4">
+    <section id="panel-dining" role="tabpanel" class="hidden space-y-4">
       <!-- Crucial Alarm Banner -->
       <div class="flex flex-col gap-3 rounded-2xl border border-amber-300 bg-amber-50 p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
         <div class="flex items-start gap-3">
@@ -248,7 +264,7 @@
     </section>
 
     <!-- ==================== TAB 3: BOOKINGS & VOUCHERS ==================== -->
-    <section id="panel-bookings" class="hidden space-y-4">
+    <section id="panel-bookings" role="tabpanel" class="hidden space-y-4">
       <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
         <!-- Flights Card -->
         <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
@@ -279,18 +295,12 @@
                 <span class="text-slate-500">訂位代號 PNR：</span>
                 <code class="rounded bg-white px-1.5 py-0.5 font-mono font-bold text-[#0D5C63]">（已訂位）</code>
               </div>
-              <button type="button" data-copy="（已訂位）" class="copy-btn inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] font-medium text-slate-700 hover:bg-slate-100">
-                <i data-lucide="copy" class="h-3 w-3"></i>複製 PNR
-              </button>
             </div>
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <span class="text-slate-500">COSMILE 會員：</span>
                 <code class="rounded bg-white px-1.5 py-0.5 font-mono font-semibold text-slate-800">（會員已綁定）</code>
               </div>
-              <button type="button" data-copy="（會員已綁定）" class="copy-btn inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] font-medium text-slate-700 hover:bg-slate-100">
-                <i data-lucide="copy" class="h-3 w-3"></i>複製卡號
-              </button>
             </div>
           </div>
 
@@ -324,7 +334,6 @@
                 <span class="ml-2 text-slate-500">密碼：</span>
                 <code class="rounded bg-white px-1.5 py-0.5 font-mono font-semibold text-slate-800"></code>
               </div>
-              <button type="button" data-copy="（已訂位）" class="copy-btn rounded-lg border border-slate-200 bg-white px-2 py-0.5 text-[11px] hover:bg-slate-100">複製編號</button>
             </div>
             <div class="flex items-center justify-between border-t border-slate-200 pt-2">
               <span class="text-slate-500">指定車款</span>
@@ -355,11 +364,11 @@
               <p><strong>下車索取收據：</strong>先墊付並說 <code class="rounded bg-amber-100/80 px-1 py-0.5 font-mono text-[11px]">領収書をお願いします</code>，櫃檯退現金。回程（JX871）免費送機（末班 17:00）；取車記得繞車錄影拍清楚前保桿與下緣。</p>
             </div>
             <div class="rounded-xl border border-emerald-200 bg-emerald-50 p-2.5 text-xs text-emerald-900">
-              <strong>已完成：</strong>舊單 Klook Times（（已取消），¥56,300）已於 2026/12/25 取消，現省 <strong>¥17,500</strong>。
+              <strong>已完成：</strong>舊單 Klook Times（已取消，¥56,300）已於 2026/12/25 取消，現省 <strong>¥17,500</strong>。
             </div>
           </div>
           <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2">
-            <a href="https://www.tabirai.net/s/car/search/UserLogin.aspx?YNO=（已訂位）" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg bg-[#0D5C63] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[#09474D]">
+            <a href="https://www.tabirai.net/s/car/search/UserLogin.aspx" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg bg-[#0D5C63] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[#09474D]">
               <i data-lucide="external-link" class="h-3.5 w-3.5"></i>Tabirai 訂單查詢
             </a>
             <button type="button" data-copy="沖縄県豊見城市豊崎1-411 ライフスタイルセンターTOMITON 1F" class="copy-btn inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50">
@@ -391,16 +400,13 @@
               </div>
               <div class="flex items-center gap-2">
                 <span class="font-bold text-slate-900">總計 ¥91,484（不可退）</span>
-                <button type="button" data-copy="（已訂位）" class="copy-btn rounded-lg border border-slate-200 bg-white px-2 py-0.5 text-[11px] hover:bg-slate-100">複製</button>
               </div>
             </div>
             <div class="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-2">
               <span><strong>Room 1（雙床房）：</strong>確認碼 <code class="font-mono font-semibold">（Room 1）</code>｜金卡 <code class="font-mono">（金卡已掛載）</code></span>
-              <button type="button" data-copy="（Room 1）" class="copy-btn rounded-lg border border-slate-200 bg-white px-2 py-0.5 text-[11px] hover:bg-slate-100">複製</button>
             </div>
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span><strong>Room 2（媽媽）：</strong>確認碼 <code class="font-mono font-semibold">（Room 2）</code>｜會員 <code class="font-mono">（待補掛）</code>（金卡審核中）</span>
-              <button type="button" data-copy="（Room 2）" class="copy-btn rounded-lg border border-slate-200 bg-white px-2 py-0.5 text-[11px] hover:bg-slate-100">複製</button>
             </div>
           </div>
 
@@ -408,7 +414,7 @@
             <p class="rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-emerald-900"><strong>✅ 早餐禮遇（12/25 美運確認）：</strong>Room 1 金卡（<code class="font-mono">（金卡已掛載）</code>）已登錄；飯店特別加碼<strong>同房所有入住旅客皆享免費早餐</strong>，且<strong>可與 AMEX THC 禮遇合併使用</strong>。</p>
             <p><strong>餐飲抵用金：</strong>每房 US$100（兩房共 <strong>US$200</strong>，不含酒水／SPA 產品／稅費），Day 2 晚餐務必請餐廳將帳單<strong>拆掛兩間房</strong>。</p>
             <p><strong>✅ 嬰兒用品（飯店已確認）：</strong>奶瓶消毒器、床圍護欄、嬰兒備品。</p>
-            <p class="text-amber-800"><strong>待辦動作：</strong>太太希爾頓金卡核准後，致電美運 <code class="rounded bg-amber-100 px-1.5 py-0.5 font-mono font-semibold">0800-511-811</code> / <code class="rounded bg-amber-100 px-1.5 py-0.5 font-mono font-semibold">0800-055-500</code> 補掛 Room 2 金卡（<code class="font-mono">（待補掛）</code>）。</p>
+            <p class="text-amber-800"><strong>待辦動作：</strong>太太希爾頓金卡核准後，聯繫美運客服補掛 Room 2 金卡。</p>
           </div>
         </div>
 
@@ -487,7 +493,7 @@
     </section>
 
     <!-- ==================== TAB 4: CHECKLIST ==================== -->
-    <section id="panel-checklist" class="hidden space-y-4">
+    <section id="panel-checklist" role="tabpanel" class="hidden space-y-4">
       <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
         <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
@@ -523,7 +529,7 @@
     </section>
 
     <!-- ==================== TAB 5: BUDGET & FX CALCULATOR ==================== -->
-    <section id="panel-budget" class="hidden space-y-4">
+    <section id="panel-budget" role="tabpanel" class="hidden space-y-4">
       <div class="grid grid-cols-1 gap-4 lg:grid-cols-12">
         <!-- Left: Controls & Line Items -->
         <div class="space-y-4 lg:col-span-7">
@@ -878,7 +884,7 @@
             address: '314 Kouri, Nakijin, Kunigami District, Okinawa 905-0406日本',
             lat: 26.6968294,
             lng: 128.0197784,
-            notes: '出發前若有空，可先順路外帶國際通巷弄「HUU\'S COFFEE」（08:00 開門，牧志 2-5-23，阿古豬排三明治＋拿鐵，影片 T0，建議從久茂地步行或外帶）。09:15 從那霸退房走沖繩自動車道北上（約 1 小時 30 分 / 83.7 km，未含 ETC 卡走綠色「一般」車道付現或刷卡，過路費 ¥1,460），11:00 開門第一批吃蒜香蝦蝦飯免排隊，二樓看海景；時間充裕可順逛古宇利大橋。｜肥波影片免排隊備案：「RICE BOWL FACTORY」（海灘旁步行 30 秒，全去殼蒜香蝦 ¥1,880＋影片更推的生鮪魚 Poke 丼 ¥1,880，風味與蝦蝦飯相近；帶 6.5 個月寶寶與媽媽不想剝殼或遇到大排隊可直接轉去這家，地圖：https://maps.app.goo.gl/kyS6PgqJopdSw2jV9）。',
+            notes: '出發前若有空，可先順路外帶國際通巷弄「HUU\'S COFFEE」（08:00 開門，牧志 2-5-23，阿古豬排三明治＋拿鐵，影片 T0，建議從久茂地步行或外帶）。09:15 從那霸退房走沖繩自動車道北上（約 1 小時 30 分 / 83.7 km，未含 ETC 卡走綠色「一般」車道付現或刷卡，過路費 ¥1,460），11:00 開門第一批吃蒜香蝦蝦飯免排隊，二樓看海景；時間充裕可順逛古宇利大橋。｜肥波影片免排隊備案：「RICE BOWL FACTORY」（海灘旁步行 30 秒，全去殼蒜香蝦 ¥1,880＋影片更推的生鮪魚 Poke 丼 ¥1,880，風味與蝦蝦飯相近；帶 6.5 個月寶寶與媽媽不想剝殼或遇到大排隊可直接轉去這家，地圖：https://maps.app.goo.gl/kyS6PgqJopdSw2jV9 ）。',
             isDining: true,
             needsBooking: false,
             transitToNext: { mode: 'DRIVING', duration: '13 min', distance: '9.3 km', summary: '經縣道 247 號前往今歸仁村（僅多繞 4 分鐘超順路）' }
@@ -1183,11 +1189,11 @@
     ];
 
     const DEFAULT_CHECKLIST = [
-      { id: 'c0', cat: 'admin', text: '取消舊單 Klook Times 租車（（已取消），已於 2026/12/25 完成取消）', done: true },
-      { id: 'c0b', cat: 'admin', text: '至 Tabirai 予約情報ボックス（（已訂位））補留台灣手機 （台灣手機）', done: false },
+      { id: 'c0', cat: 'admin', text: '取消舊單 Klook Times 租車（已於 2026/12/25 完成取消）', done: true },
+      { id: 'c0b', cat: 'admin', text: '至 Tabirai 予約情報ボックス 確認已補留台灣手機號碼', done: false },
       { id: 'c1', cat: 'admin', text: '預訂那霸市區飯店 2 晚（1/12 STRATA ¥22,320 ＋ 1/15 Richmond ¥28,881，已全部確認）', done: true },
       { id: 'c1b', cat: 'admin', text: '那霸兩間飯店嬰兒用品皆已確認（STRATA 5 項全備齊 ✅／Richmond 嬰兒床＋尿布桶 ✅，無奶瓶消毒請自備）', done: true },
-      { id: 'c2', cat: 'admin', text: '12/28 19:00 致電美運（0800-511-811）確認瀨底希爾頓床圍改嬰兒床、澡盆、尿布桶與 Room 2 金卡（（待補掛））', done: false },
+      { id: 'c2', cat: 'admin', text: '確認瀨底希爾頓 Room 2 金卡補掛進度與嬰兒用品備註，並線上購買美麗海水族館電子票', done: false },
       { id: 'c3', cat: 'admin', text: "完成 4 間餐廳預約（島豚屋 19:00、希爾頓晚餐、本部牧場、宝鮨；Day 4 改免預約 Mikado 食堂）", done: false },
       { id: 'c4', cat: 'admin', text: '已取消瀨長島行程，改為 Day 4 天久購物＋久茂地 A LONG VACATION. 鬆餅（可刪除 1/1 22:55 幸福鬆餅搶位提醒）', done: true },
       { id: 'c5', cat: 'admin', text: '填寫 Visit Japan Web（4 人份入境與海關 QR Code 截圖）', done: false },
@@ -1367,6 +1373,12 @@
       return `<div class="mt-3 rounded-xl border border-slate-100 bg-slate-50/80 px-3 py-2.5 text-[13px] leading-6 text-slate-700"><ul class="space-y-1.5">${visibleLis}</ul>${moreBlock}</div>`;
     }
 
+    function buildGmapsUrl(stop) {
+      const cleanName = String(stop.name || '').replace(/【[^】]*】/g, '').replace(/（[^）]*）/g, '').replace(/\([^)]*\)/g, '').trim();
+      const query = [cleanName, stop.address || ''].filter(Boolean).join(' ').trim();
+      return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query);
+    }
+
     function escapeHtml(str) {
       return String(str || '')
         .replace(/&/g, '&amp;')
@@ -1474,7 +1486,7 @@
           });
 
           const marker = L.marker(pos, { icon }).addTo(mapLayerGroup);
-          const gmapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(stop.name + ' ' + stop.address)}`;
+          const gmapsUrl = buildGmapsUrl(stop);
           marker.bindPopup(`
             <div style="min-width:190px;max-width:240px;">
               <div style="font-size:11px;font-weight:700;color:${day.color};">Day ${day.dayNumber}・${escapeHtml(stop.timeSlot)}</div>
@@ -1590,7 +1602,7 @@
         }
         day.stops.forEach((stop, idx) => {
           const isVisited = !!state.visitedStops[stop.id];
-          const gmapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(stop.name + ' ' + stop.address)}`;
+          const gmapsUrl = buildGmapsUrl(stop);
           const bookingBtn = stop.bookingUrl
             ? `<a href="${stop.bookingUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg bg-[#E86F51] px-2.5 py-1 text-xs font-semibold text-white transition hover:bg-[#D45B3E]"><i data-lucide="calendar-check" class="h-3.5 w-3.5"></i>${escapeHtml(stop.bookingLabel || '線上預約')}</a>`
             : '';
@@ -1838,6 +1850,7 @@
 
       document.querySelectorAll('.tab-btn').forEach((btn) => {
         btn.classList.toggle('active', btn.dataset.tab === tabName);
+        btn.setAttribute('aria-selected', btn.dataset.tab === tabName ? 'true' : 'false');
       });
       ['itinerary', 'dining', 'bookings', 'checklist', 'budget'].forEach((id) => {
         const panel = document.getElementById(`panel-${id}`);
