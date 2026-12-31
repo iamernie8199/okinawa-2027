@@ -946,8 +946,8 @@
         id: 'day-3',
         dayNumber: 3,
         color: '#059669',
-        title: 'Day 3：美麗海水族館、美麗海花季、本部牧場燒肉、AEON 名護＋宝鮨',
-        dateLabel: '2027/01/14（週四）• 瀨底島 → 美麗海＆花季 → 本部町 → 名護（續住瀨底希爾頓）',
+        title: 'Day 3：美麗海水族館、美麗海花季、本部牧場燒肉、BIG EXPRESS 補給＆希爾頓休息＋宝鮨',
+        dateLabel: '2027/01/14（週四）• 瀨底島 → 美麗海＆花季 → 本部町補給 → 回希爾頓休息 → 名護晚餐',
         driveSummary: '純車程約 1 小時 40 分（含回程）',
         stops: [
           {
@@ -1007,25 +1007,33 @@
             bookingLabel: 'TableCheck 訂位',
             isDining: true,
             needsBooking: true,
-            transitToNext: { mode: 'DRIVING', duration: '25 min', distance: '16.6 km', summary: '沿國道 449 號前往名護市區' }
+            transitToNext: { mode: 'DRIVING', duration: '2 min', distance: '0.4 km', summary: '就在隔壁大浜 851-1，開車 1–2 分鐘即達' }
           },
           {
             id: 'stop-11',
-            name: '永旺 名護店（AEON Nago）',
-            category: '大型商場與超市採買',
-            timeSlot: '15:05 – 17:15',
-            duration: '2 hr 10 min',
-            rating: 4.0,
-            reviewCount: 3000,
-            address: '名護市字名護見取川原 4472, Nago, Okinawa 905-0012日本',
-            lat: 26.609693,
-            lng: 127.9840272,
-            notes: '1,400 格免費平面車位、一層樓超好推車！一站逛 AEON 超市（買草莓與水果宵夜）、UNIQLO、大創與母嬰玩具區，斜對面還有唐吉訶德；【優惠券】AEON 可出示外國人 95 折電子券，斜對面唐吉訶德滿未稅 ¥10,000 折 5%／¥30,000 折 7%（需現場連網出示即時畫面，不接受截圖）。',
-            links: [
-              { label: 'AEON 95 折券', url: 'https://www.welcome-aeon.com/coupon/?lang=zh-CHT' },
-              { label: '唐吉訶德 Donki 最高 7% 折價券', url: 'https://www.letsgojp.com/coupon/288199/' }
-            ],
-            transitToNext: { mode: 'DRIVING', duration: '9 min', distance: '2.7 km', summary: '經縣道 91 號前往名護大南' }
+            name: 'BIG EXPRESS 本部店（ザ・ビッグエクスプレスもとぶ店＋大創）',
+            category: 'AEON 平價超市＆大創順路補給',
+            timeSlot: '14:45 – 15:15',
+            duration: '30 min',
+            rating: 4.1,
+            reviewCount: 2000,
+            address: '851-1 Ohama, Motobu, Kunigami District, Okinawa 905-0212日本',
+            lat: 26.6557,
+            lng: 127.8842,
+            notes: '就在燒肉本部牧場隔壁、進瀨底大橋前必經的平價在地超市（08:00–22:00，129 格免費停車好停 Alphard）；補買飲料、酒水、宵夜、生魚片、豬肉蛋飯糰與黑糖／金楚糕伴手禮，同停車場附設 DAISO 大創可順買日用品或大購物袋。',
+            transitToNext: { mode: 'DRIVING', duration: '10 min', distance: '5.5 km', summary: '經瀨底大橋回瀨底希爾頓渡假村休息' }
+          },
+          {
+            id: 'stop-11b',
+            name: '回沖繩瀨底希爾頓渡假村休息',
+            category: '飯店午睡、溫水泳池／SPA 放鬆',
+            timeSlot: '15:25 – 17:00',
+            duration: '1 hr 35 min',
+            address: '5750 Sesoko, Motobu, Kunigami District, Okinawa 905-0227日本',
+            lat: 26.6495817,
+            lng: 127.8586859,
+            notes: '上午逛完水族館＋花季回房讓寶寶午睡餵奶；館內 1F 室內溫水泳池＆按摩池（06:00–22:00 免費）、1F 別棟 24H 自助洗衣房與健身房、SEEK SPA（10:00–21:00，建議預約可掛房帳折抵 AMEX 額度）皆開放；17:00 出發去名護吃宝鮨；【不想回飯店之備選】名護鳳梨園（10:00–18:00，¥1,500）、星巴克沖繩本部町店（海景咖啡）、Orion Happy Park 2F 商店（10:00–17:00 免預約）。',
+            transitToNext: { mode: 'DRIVING', duration: '25 min', distance: '17.0 km', summary: '經國道 449 號前往名護市區宝鮨' }
           },
           {
             id: 'stop-12',
