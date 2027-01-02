@@ -597,8 +597,8 @@
 
   <script>
     // ==================== GROUNDED DATA ====================
-    const STORAGE_KEY = 'okinawa_trip_2027_public_v9';
-    const LEGACY_STORAGE_KEYS = ['okinawa_trip_2027_public_v8', 'okinawa_trip_2027_public_v7', 'okinawa_trip_2027_public_v2', 'okinawa_trip_2027_state_v12', 'okinawa_trip_2027_state_v11', 'okinawa_trip_2027_state_v10', 'okinawa_trip_2027_state_v9', 'okinawa_trip_2027_state_v8', 'okinawa_trip_2027_state_v7', 'okinawa_trip_2027_state_v6', 'okinawa_trip_2027_state_v5', 'okinawa_trip_2027_state_v4', 'okinawa_trip_2027_state_v3', 'okinawa_trip_2027_state_v2', 'okinawa_trip_2027_state_v1'];
+    const STORAGE_KEY = 'okinawa_trip_2027_public_v10';
+    const LEGACY_STORAGE_KEYS = ['okinawa_trip_2027_public_v9', 'okinawa_trip_2027_public_v8', 'okinawa_trip_2027_public_v7', 'okinawa_trip_2027_public_v2', 'okinawa_trip_2027_state_v12', 'okinawa_trip_2027_state_v11', 'okinawa_trip_2027_state_v10', 'okinawa_trip_2027_state_v9', 'okinawa_trip_2027_state_v8', 'okinawa_trip_2027_state_v7', 'okinawa_trip_2027_state_v6', 'okinawa_trip_2027_state_v5', 'okinawa_trip_2027_state_v4', 'okinawa_trip_2027_state_v3', 'okinawa_trip_2027_state_v2', 'okinawa_trip_2027_state_v1'];
 
     const DAY2_DINNER_OPTIONS = {
       semare: {
@@ -632,9 +632,27 @@
     };
 
     const DAY4_DINNER_OPTIONS = {
+      parco: {
+        name: 'PARCO CITY（浦添西海岸・晚餐＋逛街）',
+        shortName: 'PARCO CITY 晚間逛街（已定案）',
+        category: '海景商場晚餐＋採買（免預約・開至 22:00）',
+        rating: 4.3,
+        reviewCount: 7200,
+        address: '3 Chome-1-1 Irijima, Urasoe, Okinawa 901-2123日本',
+        lat: 26.2617542,
+        lng: 127.6981799,
+        bookingUrl: '',
+        bookingLabel: '',
+        needsBooking: false,
+        links: [
+          { label: 'Taipei 101 會員 13 店優惠', url: 'https://www.parcocity.jp/feature/index_cd-000081.html' },
+          { label: '松本清最高 7% 折價券', url: 'https://www.letsgojp.com/coupon/379869/' }
+        ],
+        notes: '每日 10:00–22:00（3,800 個免費立體車位好停 Alphard，全室內有冷暖氣與育兒設施）。18:20–20:45 可悠閒吃 2F 海景美食街或館內餐廳＋逛整整 2.5 小時（若媽媽與寶寶想早點在飯店休息，也可彈性分成兩人去逛）。出示 Taipei 101 會員卡享館內 13 店優惠（OWNDAYS 滿 ¥6,000 折 ¥1,000、JINS／crocs 95 折、CHELSEA New York 9 折、塔可飯免費加料／加大等，可刷永豐卡疊加回饋）；館內松本清可用樂吃購最高 7% 折價券；GLOBAL TAX FREE 採 2026/11/01 離境後退稅新制（同店同日未稅滿 ¥5,000）。'
+      },
       mikado: {
         name: 'お食事処 みかど（Mikado 沖繩家常食堂）',
-        shortName: 'Mikado 食堂（已定案）',
+        shortName: 'Mikado 食堂（備案）',
         category: '開業 50 年沖繩平價食堂（免預約）',
         rating: 4.3,
         reviewCount: 2500,
@@ -1074,7 +1092,7 @@
         id: 'day-4',
         dayNumber: 4,
         color: '#D97706',
-        title: "Day 4：萬座毛、美國村、寶可夢中心、Sports Depo＆山田電機＋Mikado 食堂（備選：超市生魚片／屋台村）",
+        title: "Day 4：萬座毛＆三矢本舖、美國村、寶可夢中心、Sports Depo＆山田電機＋晚間 PARCO CITY",
         dateLabel: '2027/01/15（週五）• 瀨底島 → 恩納 → 北谷 → 北中城 → 天久新都心 → 那霸久茂地（宿那霸）',
         driveSummary: '純車程約 2 小時 45 分｜過路費約 ¥920',
         stops: [
@@ -1171,12 +1189,12 @@
             ],
             transitToNext: { mode: 'DRIVING', duration: '35 min', distance: '18.5 km', summary: '走沖繩自動車道南下前往那霸天久新都心（過路費 ¥320）' }
           },
-          { id: 'stop-15b', name: 'Sports Depo 天久店＆山田電機那霸本店（老婆版 2 hr 採買）', category: '試鞋（On/HOKA）＋瑪利歐玩具＋一次辦退稅', timeSlot: '14:30 – 16:30', duration: '2 hr', rating: 4.1, reviewCount: 2800, address: '1 Chome-2-1 Ameku, Naha, Okinawa 900-0005日本', lat: 26.2306759, lng: 127.6894606, notes: '移動停車：13:55 從來客夢走高速公路約 35 分鐘抵達天久（Google 26–40 分鐘）（過路費 ¥320，免費停車）\n① Sports Depo 天久店：天久 1-2-1（10:00–21:00，3.9★）試 On／HOKA／ASICS 跑鞋；滿 ¥5,000 免稅＋出示 Alpen Group 新版 95 折券（有效至 2027/6/30、プロモNo 20000682，小計後給店員掃碼，不可與其他折扣併用）\n② 山田電機那霸本店：おもろまち 2-5-33（開車 3–6 分／10:00–21:00，4.2★）2F 玩具區（瑪利歐／麵包超人）＋免稅家電一次買齊辦退稅（山田電機結帳出示樂吃購券最高當場折 7%、退稅手續費 ¥0；2026/11/01 新制先付含稅價並掃收據 QR 登記，至 2027/03/31）', links: [{ label: 'Sports Depo 免稅＋95 折券（至 2027/6/30）', url: './66461.jpg' }, { label: '山田電機最高 7% 折價券', url: 'https://www.letsgojp.com/coupon/384218/' }], isDining: false, needsBooking: false, transitToNext: { mode: 'DRIVING', duration: '10 min', distance: '2.1 km', summary: '沿國道 58 號南下回里士滿酒店那霸久茂地' } }, { id: 'stop-16', name: '里士滿酒店入住休息＆先買琉球牛奶麻糬（＋A LONG VACATION. 鬆餅）', category: '飯店休息／先買牛奶麻糬（保 Day 5 PARCO CITY）', timeSlot: '16:40 – 18:00', duration: '1 hr 20 min', rating: 4.6, reviewCount: 989, address: '沖縄県那覇市久茂地2-23-12', lat: 26.220294, lng: 127.6828527, notes: '停車：16:40 回里士滿酒店；機械塔重量上限疑似 1.85t，Alphard 約 2.1t 大概率停不進去，直接停備案タイムズ久茂地2丁目第4（久茂地2-23，同街區 8 格，12 小時上限 ¥1,000）\n必買琉球牛奶麻糬：趁 18:30 打烊前去松尾 2-10-1 先買（4.5★，每日 11:00–18:30）；16:40 到飯店後由一人約 16:50 快走出發、來回約 26–35 分鐘、17:25 前回飯店，長輩與寶寶先回房休息，18:00 再一起步行去晚餐，別全家一起去買\n提前入住：原訂單填 18:00 Check-in，早到可現場詢問是否可提前進房\nA LONG VACATION. 鬆餅：久茂地 3-29-52（4.6★，週五開至 24:00），依晚餐飽度彈性當 17:00 下午茶或宵夜', isDining: true, needsBooking: false, transitToNext: { mode: 'WALKING', duration: '5 min', distance: '0.4 km', summary: '從里士滿酒店步行前往松山 Mikado 食堂（或改超市回房吃／散步去屋台村）' } },
+          { id: 'stop-15b', name: 'Sports Depo 天久店＆山田電機那霸本店（老婆版 2 hr 採買）', category: '試鞋（On/HOKA）＋瑪利歐玩具＋一次辦退稅', timeSlot: '14:30 – 16:30', duration: '2 hr', rating: 4.1, reviewCount: 2800, address: '1 Chome-2-1 Ameku, Naha, Okinawa 900-0005日本', lat: 26.2306759, lng: 127.6894606, notes: '移動停車：13:55 從來客夢走高速公路約 35 分鐘抵達天久（Google 26–40 分鐘）（過路費 ¥320，免費停車）\n① Sports Depo 天久店：天久 1-2-1（10:00–21:00，3.9★）試 On／HOKA／ASICS 跑鞋；滿 ¥5,000 免稅＋出示 Alpen Group 新版 95 折券（有效至 2027/6/30、プロモNo 20000682，小計後給店員掃碼，不可與其他折扣併用）\n② 山田電機那霸本店：おもろまち 2-5-33（開車 3–6 分／10:00–21:00，4.2★）2F 玩具區（瑪利歐／麵包超人）＋免稅家電一次買齊辦退稅（山田電機結帳出示樂吃購券最高當場折 7%、退稅手續費 ¥0；2026/11/01 新制先付含稅價並掃收據 QR 登記，至 2027/03/31）', links: [{ label: 'Sports Depo 免稅＋95 折券（至 2027/6/30）', url: './66461.jpg' }, { label: '山田電機最高 7% 折價券', url: 'https://www.letsgojp.com/coupon/384218/' }], isDining: false, needsBooking: false, transitToNext: { mode: 'DRIVING', duration: '10 min', distance: '2.1 km', summary: '沿國道 58 號南下回里士滿酒店那霸久茂地' } }, { id: 'stop-16', name: '里士滿酒店入住休息＆先買琉球牛奶麻糬（＋A LONG VACATION. 鬆餅）', category: '飯店休息／先買牛奶麻糬（18:30 打烊）', timeSlot: '16:40 – 18:00', duration: '1 hr 20 min', rating: 4.6, reviewCount: 989, address: '沖縄県那覇市久茂地2-23-12', lat: 26.220294, lng: 127.6828527, notes: '停車：16:40 回里士滿酒店；機械塔重量上限疑似 1.85t，Alphard 約 2.1t 大概率停不進去，直接停備案タイムズ久茂地2丁目第4（久茂地2-23，同街區 8 格，12 小時上限 ¥1,000）\n必買琉球牛奶麻糬：趁 18:30 打烊前去松尾 2-10-1 先買（4.5★，每日 11:00–18:30）；16:40 到飯店後由一人約 16:50 快走出發、來回約 26–35 分鐘、17:25 前回飯店，長輩與寶寶先回房休息，18:00 再一起步行去晚餐，別全家一起去買\n提前入住：原訂單填 18:00 Check-in，早到可現場詢問是否可提前進房\nA LONG VACATION. 鬆餅：久茂地 3-29-52（4.6★，週五開至 24:00），依晚餐飽度彈性當 17:00 下午茶或宵夜', isDining: true, needsBooking: false, transitToNext: { mode: 'DRIVING', duration: '22 min', distance: '5.8 km', summary: '從里士滿酒店開車沿國道 58 號北上前往 PARCO CITY（或改步行去 Mikado 食堂）' } },
           {
             id: 'stop-17',
             dynamicKey: 'day4Dinner',
-            timeSlot: '18:00 – 19:30',
-            duration: '1 hr 30 min',
+            timeSlot: '18:20 – 20:45',
+            duration: '2 hr 25 min',
             isDining: true
           }
         ]
@@ -1185,9 +1203,9 @@
         id: 'day-5',
         dayNumber: 5,
         color: '#E86F51',
-        title: 'Day 5：SUGURI 手刷抹茶（10:00 第一組）、PARCO CITY 採買、COLDIO 豐崎還車返台',
-        dateLabel: '2027/01/16（週六）• 那霸 → 浦添 → 豐崎還車 → 那霸機場',
-        driveSummary: '純車程約 58 分鐘（PARCO CITY → 豐崎還車約 40 分鐘）',
+        title: 'Day 5：SUGURI 手刷抹茶（選配）、糸滿魚市場海鮮早午餐、COLDIO 豐崎還車返台',
+        dateLabel: '2027/01/16（週六）• 那霸 → 糸滿魚市場 → 豐崎還車 → 那霸機場',
+        driveSummary: '純車程約 40 分鐘（糸滿魚市場 → 豐崎還車僅 7 分鐘）',
         stops: [
           {
             id: 'stop-d5-start',
@@ -1198,27 +1216,28 @@
             address: '沖縄県那覇市久茂地2-23-12',
             lat: 26.220294,
             lng: 127.6828527,
-            notes: '先辦理退房並將大行李寄放櫃檯（或先放上 Alphard），若去【暫定】抹茶カフェ SUGURI 則 09:35–09:40 步行出發（若跳過抹茶，可睡飽 10:00 左右退房直接開車前往 PARCO CITY，逛更充裕）；去抹茶的話（沿沖映通走約 13 分鐘，推推車約 15 分鐘），確保 09:50–09:55 抵店搶 10:00 第一組；10:35 結束走回飯店取車，10:50 準時發車前往 PARCO CITY。',
+            notes: '先辦理退房並將大行李放上 Alphard（或寄放櫃檯）；若去【暫定】抹茶カフェ SUGURI 則 09:35–09:40 步行出發搶 10:00 第一組，10:35 回飯店取車往南開；若跳過抹茶，可睡飽 09:45–10:00 退房直接開車往南前往糸滿魚市場吃海鮮早午餐。',
             transitToNext: { mode: 'WALKING', duration: '13 min', distance: '900 m', summary: '沿沖映通步行前往松尾 2 丁目 抹茶カフェ SUGURI' }
           },
           {
-            id: 'stop-17b', name: '【暫定】抹茶カフェ SUGURI（松尾 2 丁目・視早起狀況）', category: '暫定行程｜手刷抹茶（可改睡飽直奔 PARCO CITY）', timeSlot: '10:00 – 10:35', duration: '35 min', rating: 4.8, reviewCount: 229, address: '日本〒900-0014 Okinawa, Naha, Matsuo, 2 Chome−9−7 1F', lat: 26.2149538, lng: 127.6880857, notes: '暫定彈性：若當天想睡飽或多留時間逛 PARCO CITY 可直接跳過，改 09:45–10:15 退房後直奔 PARCO CITY；搶第一組：若決定前往，從里士滿酒店步行約 13 分（900m），建議 09:40 出發搶 10:00 開門第一組\n營業與禮儀：松尾 2-9-7 1F（4.8★，10:00–12:00／13:00–16:30，週四日公休）；一次僅接待一組，門外候位等指引，拍照先詢問且勿拍店員臉\n銜接下一站：10:35 走回飯店取車，10:50 準時出發前往 PARCO CITY（牛奶麻糬已於 Day 4 先買）', isDining: true, needsBooking: false, transitToNext: { mode: 'DRIVING', duration: '18 min', distance: '6.2 km', summary: '回久茂地取車後沿國道 58 號北上 PARCO CITY' } }, { id: 'stop-18',
-            name: 'PARCO CITY（浦添西海岸）',
-            category: '海景購物中心與提早午餐（免預約）',
-            timeSlot: '11:10 – 12:00',
-            duration: '50 min',
-            rating: 4.3,
-            reviewCount: 7200,
-            address: '3 Chome-1-1 Irijima, Urasoe, Okinawa 901-2123日本',
-            lat: 26.2617542,
-            lng: 127.6981799,
-            notes: '快閃策略：11:10–12:00 僅 50 分鐘（扣掉停車步行實際約 35–40 分鐘），建議「2F 海景美食街快速外帶」或「鎖定 1–2 間必逛店、午餐改去機場吃」二選一\n準時離場：11:30 先看 Google Maps 路況，若 PARCO CITY → 豐崎預估超過 50 分鐘就提早離場；12:00 務必準時出發往南加油還車（週六中午國道 331 號易塞，車程約 40 分鐘，不可再晚）\n停車與順買：3,800 個免費車位好停 Alphard；沿途超商／機場可順手買明治奶茶、Blue Seal 冰淇淋、花商花生豆腐\n午餐備選 egg me time.：豊見城市名嘉地 169-1（週六 12:00 開、9 格車位、無無障礙通道，距 COLDIO 還車僅 8 分鐘，若改吃蛋包飯需跳過或更早離開 PARCO CITY）\n優惠與退稅：出示 Taipei 101 會員卡享館內 13 店優惠（OWNDAYS 滿 ¥6,000 折 ¥1,000、JINS／crocs 95 折、CHELSEA New York 9 折、塔可飯免費加料／加大等，可刷永豐卡疊加回饋，售出不退）；館內松本清可用樂吃購最高 7% 折價券；GLOBAL TAX FREE 採 2026/11/01 離境後退稅新制（同店同日未稅滿 ¥5,000，先付含稅價、那霸機場托運前海關確認）',
+            id: 'stop-17b', name: '【暫定】抹茶カフェ SUGURI（松尾 2 丁目・視早起狀況）', category: '暫定行程｜手刷抹茶（可改睡飽直奔糸滿魚市場）', timeSlot: '10:00 – 10:35', duration: '35 min', rating: 4.8, reviewCount: 229, address: '日本〒900-0014 Okinawa, Naha, Matsuo, 2 Chome−9−7 1F', lat: 26.2149538, lng: 127.6880857, notes: '暫定彈性：若當天想睡飽或多留時間逛 PARCO CITY 可直接跳過，改 09:45–10:15 退房後直奔 PARCO CITY；搶第一組：若決定前往，從里士滿酒店步行約 13 分（900m），建議 09:40 出發搶 10:00 開門第一組\n營業與禮儀：松尾 2-9-7 1F（4.8★，10:00–12:00／13:00–16:30，週四日公休）；一次僅接待一組，門外候位等指引，拍照先詢問且勿拍店員臉\n銜接下一站：10:35 走回飯店取車，10:50 準時出發前往 PARCO CITY（牛奶麻糬已於 Day 4 先買）', isDining: true, needsBooking: false, transitToNext: { mode: 'DRIVING', duration: '30 min', distance: '13.4 km', summary: '回久茂地取車後沿國道 331 號南下前往糸滿魚市場' } }, {
+            id: 'stop-18',
+            name: '糸滿魚市場（糸満漁業協同組合 お魚センター）',
+            category: '南部海鮮早午餐＆特產採買（免預約）',
+            timeSlot: '11:05 – 12:15',
+            duration: '1 hr 10 min',
+            rating: 4.1,
+            reviewCount: 6700,
+            address: '沖縄県糸満市西崎町4-19',
+            lat: 26.1380987,
+            lng: 127.6613785,
+            notes: '週六 09:00–19:00（大型免費停車場好停 Alphard；若跳過抹茶可提早於 10:15–11:45 悠閒吃）。推薦主攻高 CP 值生魚片、海鮮丼、握壽司、海葡萄與蒲燒鰻；多數焗烤龍蝦／烤海鮮非現烤偏溫冷，點購前可留意。魚市場為戶外遮雨棚座位（1 月海風較涼注意長輩與寶寶保暖），隔壁物產中心棟有冷氣餐廳、洗手間與伴手禮，另一棟也有在地農產超市。結束往北開僅 7 分鐘即達豐崎還車，完全零趕場壓力！',
             isDining: true,
             needsBooking: false,
             links: [
-              { label: 'Taipei 101 會員 13 店優惠', url: 'https://www.parcocity.jp/feature/index_cd-000081.html' }, { label: '松本清最高 7% 折價券', url: 'https://www.letsgojp.com/coupon/379869/' }
+              { label: '糸滿魚市場官方資訊', url: 'http://www.jf-okinawa.jp/?directshop=%E7%B3%B8%E6%BA%80%E6%BC%81%E6%A5%AD%E5%8D%94%E5%90%8C%E7%B5%84%E5%90%88%E3%80%8C%E3%81%8A%E9%AD%9A%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E3%80%8D' }
             ],
-            transitToNext: { mode: 'DRIVING', duration: '40 min', distance: '15.6 km', summary: '經沖繩西海岸道路南下前往 COLDIO 豐崎 TOMITON 1F' }
+            transitToNext: { mode: 'DRIVING', duration: '7 min', distance: '3.1 km', summary: '沿國道 331 號北上僅 7 分鐘即達 COLDIO 豐崎加油還車' }
           },
           {
             id: 'stop-19',
@@ -1284,7 +1303,7 @@
         activeDay: 'day-1',
         includeTomari: false,
         day2Dinner: 'semare',
-        day4Dinner: 'mikado',
+        day4Dinner: 'parco',
         visitedStops: {},
         diningStatus: { 'stop-3': 'booked', 'stop-7': 'booked', 'stop-10': 'booked', 'stop-12': 'booked' },
         diningNotes: {},
@@ -1315,7 +1334,7 @@
               diningStatus: { ...defaults.diningStatus, ...(legacy.diningStatus || {}) },
               diningNotes: legacy.diningNotes || {},
               day2Dinner: legacy.day2Dinner || 'semare',
-              day4Dinner: 'mikado',
+              day4Dinner: 'parco',
               fxRate: legacy.fxRate || 0.21,
               includeTomari: !!legacy.includeTomari
             };
